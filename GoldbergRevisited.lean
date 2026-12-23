@@ -8,3 +8,14 @@ public import GoldbergRevisited.Penta5VI0
 public import GoldbergRevisited.Penta5VII
 public import GoldbergRevisited.PentaColumns
 public import GoldbergRevisited.PentaControls
+public import GoldbergRevisited.Statement5
+public import GoldbergRevisited.P5Ennea
+public import GoldbergRevisited.P5Table
+public import GoldbergRevisited.P5VIII
+public import GoldbergRevisited.P5IX
+public import GoldbergRevisited.P5Cell13z
+public import GoldbergRevisited.P5IXz
+public import GoldbergRevisited.P5Trap12z
+public import GoldbergRevisited.P5XIX
+public import GoldbergRevisited.P5Join
+public import GoldbergRevisited.P5Entry

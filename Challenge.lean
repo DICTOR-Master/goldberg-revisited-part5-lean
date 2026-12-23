@@ -1,24 +1,28 @@
 module
-public import Mathlib
-@[expose] public section
-/-!
-# Goldberg Revisited, Part IV: Goldberg's space-filling octahedra fill space (statements)
 
-**What "fills space" means here** (as in Parts I to III). `IsTiling P g` (for a family `g : ι → Space ≃ᵃⁱ[ℝ] Space` of
+public import Mathlib
+
+@[expose] public section
+
+/-!
+# Goldberg Revisited, Part V: Goldberg's space-filling enneahedra fill space (statements)
+
+**What "fills space" means here** (as in Parts I to IV). `IsTiling P g` (for a family `g : ι → Space ≃ᵃⁱ[ℝ] Space` of
 isometries of Euclidean 3-space) says: `P` is a convex body (compact, convex, with non-empty interior); the index type
 is countable; the copies `g i '' P` cover space; they have pairwise disjoint interiors; and they are locally finite.
 `FillsSpace P` says that some such family exists.
 
-**The pieces.** M. Goldberg, "On the space-filling octahedra", Geom. Dedicata 10 (1981) 323–335, the table of the known
-convex space-filling octahedra, 8-I to 8-XXXVI. Each piece is the convex hull of its corners, or the part of a parent solid
-cut off by planes, rebuilt from Goldberg's constructions and from the parents he defines in his other papers (definitions in
-the namespace `GoldbergRevisited.Octahedra` below). Families are stated for every member where the proof covers every member
-(8-IV, 8-V, 8-VII, 8-IX, 8-XXIV to 8-XXVII-0, 8-XXVIII, 8-XXIX, and the halves 8-II-s, 8-III-s through the 2-fold axis); one
-member elsewhere, with the linear images that keep the tiling (`_image`: 8-VI, 8-VI-0, 8-VIII, 8-IX with unequal caps, 8-XIV,
-8-XX, 8-XXI, 8-XXI-1, 13-III). The parent 13-III, the prism 8-III and their parts are given in the triangular frame
-`hexMap : (u, v, z) ↦ (u + v/2, √3/2 · v, z)`. The definitions block begins with the Part I and Part II definitions,
-unchanged, because the statements use `Space`, `FillsSpace` and helpers from them.
+**The pieces.** M. Goldberg, "On the space-filling enneahedra", Geom. Dedicata 12 (1982) 297–306, the table of the known
+convex space-filling enneahedra, 9-I to 9-XXX. Each piece is the convex hull of its corners, or the part of a parent solid
+cut off by planes or half-planes through its centre, rebuilt from Goldberg's constructions and from the parents he defines in
+his other papers (namespace `GoldbergRevisited.Enneahedra` below; the parents of Part IV are reused from the namespace
+`GoldbergRevisited.Octahedra`). Families are stated for every member where the proof covers every member (9-II and 9-II-0
+for every stretch along `(1,1,1)`, 9-III, 9-X, 9-X-1, 9-XII); one member elsewhere. The parents 13-III and 13-III-0 and their
+thirds are given in the triangular frame `hexMap : (u, v, z) ↦ (u + v/2, √3/2 · v, z)`. The table facts are statements about
+Goldberg's printed rows, given as data (`p5Table`). The definitions block begins with the Part I to Part IV definitions,
+unchanged, because the statements use `Space`, `FillsSpace` and the parents from them.
 -/
+
 namespace GoldbergRevisited
 
 open Set
@@ -623,165 +627,286 @@ def goldberg7XXXVI : Set Space :=
 
 end Octahedra
 
--- END DEFINITIONS
-
-namespace Octahedra
+namespace Enneahedra
 
 open Set
 
-theorem goldberg8I_fillsSpace : FillsSpace goldberg8I := by
+/-- **9-I-1: the arm of the cluster of seven cubes** (Part III's `capPrism2`) -/
+def goldberg9I1 : Set Space :=
+  Octahedra.capPrism2
+
+/-- **9-I-2: the arm of the thirteen-cube cluster** (Part III's `capPrism4`) -/
+def goldberg9I2 : Set Space :=
+  Octahedra.capPrism4
+
+/-- **9-I-3: the arm of the cube with half a cube on each face** (Part III's `capPrism1`) -/
+def goldberg9I3 : Set Space :=
+  Octahedra.capPrism1
+
+/-- **9-II: half of the pencil cube**, stretched by `lam` along `(1,1,1)`, by the plane `z = 0` -/
+def goldberg9II (lam : ℝ) : Set Space :=
+  Octahedra.stretch111 lam '' Octahedra.pencil ∩ {z | inner ℝ (!₂[0, 0, -1] : Space) z ≤ 0}
+
+/-- **9-II-0: half of the pencil cube**, stretched by `lam` along `(1,1,1)`, by the plane `x + y = 2z` -/
+def goldberg9II0 (lam : ℝ) : Set Space :=
+  Octahedra.stretch111 lam '' Octahedra.pencil ∩ {z | inner ℝ (!₂[1, 1, -2] : Space) z ≤ 0}
+
+/-- **9-III: half of the symmetric hexagonal prism** by the plane `3y - 2z = -L` through its centre -/
+def goldberg9III (w b c L dx : ℝ) : Set Space :=
+  Octahedra.goldberg8IV w b c L dx 0 3 (-2) (-L)
+
+/-- **9-IV: a quarter of the truncated octahedron** (`y ≤ z`, `y + z ≤ 0`) -/
+def goldberg9IV : Set Space :=
+  Octahedra.truncOct ∩ {z | inner ℝ (!₂[0, 1, -1] : Space) z ≤ 0} ∩ {z | inner ℝ (!₂[0, 1, 1] : Space) z ≤ 0}
+
+/-- **9-V: a quarter of the truncated octahedron** (`z ≥ 0`, `x ≤ 3y`) -/
+def goldberg9V : Set Space :=
+  Octahedra.truncOct ∩ {z | inner ℝ (!₂[0, 0, -1] : Space) z ≤ 0} ∩ {z | inner ℝ (!₂[1, -3, 0] : Space) z ≤ 0}
+
+/-- **9-VI: a quarter of 16-I** (Part IV's nine-faced quarter) -/
+def goldberg9VI : Set Space :=
+  Octahedra.cell16Quarter
+
+/-- **9-VII: half of the ten-of-diamonds** by the plane `x = 3y` through its axis -/
+def goldberg9VII : Set Space :=
+  Octahedra.tenOfDiamonds ∩ {z | inner ℝ (!₂[1, -3, 0] : Space) z ≤ 0}
+
+/-- the 120-degree wedge about `(1,1,1)` between the half-planes towards `(2,-1,-1)` and `(-1,2,-1)` -/
+def p5w8cone : Set Space :=
+  {z | 0 ≤ inner ℝ (!₂[0, (-1), 1] : Space) z} ∩ {z | 0 ≤ inner ℝ (!₂[1, (-1), 0] : Space) z}
+
+/-- **9-VIII: a third of 16-I** -/
+def goldberg9VIII : Set Space :=
+  Octahedra.cell16 ∩ p5w8cone
+
+/-- the 120-degree wedge about the 3-fold axis of 13-III in the frame (half-planes at 60 and 180 degrees) -/
+def p9ixcone : Set Space :=
+  {z | 0 ≤ inner ℝ (!₂[(-1), 0, 0] : Space) z} ∩ {z | 0 ≤ inner ℝ (!₂[0, 1, 0] : Space) z}
+
+/-- **9-IX: a third of 13-III**, cut in the frame -/
+def goldberg9IX : Set Space :=
+  Octahedra.hexMap '' (Octahedra.cell13 ∩ p9ixcone)
+
+/-- 13-III-0 in the triangular frame (layer height 1, one member) -/
+def cell13z : Set Space := convexHull ℝ {!₂[(-1), 1, (1/2)], !₂[(-2/3), (1/3), 0], !₂[(-2/3), (1/3), 1], !₂[(-1/3), (-1/3), 0], !₂[(-1/3), (-1/3), 1], !₂[(-1/3), (2/3), 0], !₂[(-1/3), (2/3), 1], !₂[0, (-1), (1/2)], !₂[0, 0, (3/2)], !₂[(1/3), (-2/3), 0], !₂[(1/3), (-2/3), 1], !₂[(1/3), (1/3), 0], !₂[(1/3), (1/3), 1], !₂[(2/3), (-1/3), 0], !₂[(2/3), (-1/3), 1], !₂[1, 0, (1/2)]}
+
+/-- **9-IX-0: a third of 13-III-0**, cut in the frame -/
+def goldberg9IX0 : Set Space :=
+  Octahedra.hexMap '' (cell13z ∩ p9ixcone)
+
+/-- **9-X (`L > 0`) and 9-X-2 (`L = 0`): half of 12-II, 12-II-0** by the plane `z = 0` -/
+def goldberg9X (a b u w L : ℝ) : Set Space :=
+  Octahedra.cell12 a b u w L ∩ {z | inner ℝ (!₂[0, 0, -1] : Space) z ≤ 0}
+
+/-- **9-X-1: half of 12-II** by the plane `2y = 3z` through its axis `x` -/
+def goldberg9X1 (a b u w L : ℝ) : Set Space :=
+  Octahedra.cell12 a b u w L ∩ {z | inner ℝ (!₂[0, 2, -3] : Space) z ≤ 0}
+
+/-- the trapezoidal honeycomb cell 12-V-0 (one member) -/
+def trap12V0 : Set Space := convexHull ℝ {!₂[(-3/2), 1, 0], !₂[(-1), 0, (-5/12)], !₂[(-1), 0, (5/12)], !₂[(-1/2), (-1), 0], !₂[0, (-1), (-1/12)], !₂[0, (-1), (1/12)], !₂[0, (1/2), (-5/6)], !₂[0, (1/2), (5/6)], !₂[0, 1, (-3/4)], !₂[0, 1, (3/4)], !₂[(1/2), (-1), 0], !₂[1, 0, (-5/12)], !₂[1, 0, (5/12)], !₂[(3/2), 1, 0]}
+
+/-- **9-XI-0: half of 12-V-0** by the plane `z = 0` -/
+def goldberg9XI0 : Set Space :=
+  trap12V0 ∩ {z | inner ℝ (!₂[0, 0, 1] : Space) z ≤ 0}
+
+/-- **9-XI-1: half of 12-V** by the plane `z = 0` -/
+def goldberg9XI1 : Set Space :=
+  Octahedra.trap12V ∩ {z | inner ℝ (!₂[0, 0, 1] : Space) z ≤ 0}
+
+/-- **9-XI-2: half of 12-V** by the plane `4x = 3z` through its 2-fold axis `y` -/
+def goldberg9XI2 : Set Space :=
+  Octahedra.trap12V ∩ {z | inner ℝ (!₂[4, 0, -3] : Space) z ≤ 0}
+
+/-- the planar map `(x, y, z) ↦ (p x - p y, q x + q y, z)` (square to rhombus) -/
+def planarMap (p q : ℝ) : Space → Space := fun z => !₂[p * z 0 + -p * z 1, q * z 0 + q * z 1, z 2]
+
+/-- **9-XII (`L > 0`) and 9-XII-0 (`L = 0`): half of the rhombic honeycomb cell 12-III, 12-III-0** by the plane `y = 0` through
+its axis and two opposite corners of the rhombus -/
+def goldberg9XII (u L p q : ℝ) : Set Space :=
+  planarMap p q '' Octahedra.cell12 1 1 u u L ∩ {z | inner ℝ (!₂[0, 1, 0] : Space) z ≤ 0}
+
+/-- the 120-degree wedge about `(1,1,1)` between the half-planes towards `(1,0,-1)` and `(0,-1,1)` -/
+def p19cone : Set Space :=
+  {z | 0 ≤ inner ℝ (!₂[1, (-2), 1] : Space) z} ∩ {z | 0 ≤ inner ℝ (!₂[2, (-1), (-1)] : Space) z}
+
+/-- **9-XIX: a sixth of the truncated octahedron**, the half of its ten-faced third by the plane `x + y = z` -/
+def goldberg9XIX : Set Space :=
+  Octahedra.truncOct ∩ p19cone ∩ {z | inner ℝ (!₂[1, 1, -1] : Space) z ≤ 0}
+
+/-- **9-XX: half of the eleven-faced half of 16-I** by the plane `y = -3z` -/
+def goldberg9XX : Set Space :=
+  Octahedra.cell16Half ∩ {z | inner ℝ (!₂[0, 1, 3] : Space) z ≤ 0}
+
+/-- **9-XXI: Part III's pinwheel eighth 7-XXVII joined with its mirror image** (one member) -/
+def goldberg9XXI : Set Space := convexHull ℝ {!₂[0, 0, (-1)], !₂[0, 0, 0], !₂[(1/2), 1, (-1)], !₂[1, (-1/2), (-1)], !₂[1, (1/2), 1], !₂[1, 1, 0], !₂[(3/2), 1, (-1)], !₂[2, 0, (-1)], !₂[2, 0, 0]}
+
+/-- **9-XXI-1: Part III's pinwheel eighth 7-XXVII-1 joined with its mirror image** (one member) -/
+def goldberg9XXI1 : Set Space := convexHull ℝ {!₂[0, 0, (-3/2)], !₂[0, 0, 0], !₂[(1/2), 1, (-3/2)], !₂[(1/2), 1, (-1)], !₂[1, (-1/2), (-3/2)], !₂[1, (-1/2), (-1)], !₂[1, (1/2), 1], !₂[1, 1, 0], !₂[(3/2), 1, (-3/2)], !₂[(3/2), 1, (-1)], !₂[2, 0, (-3/2)], !₂[2, 0, 0]}
+
+/-- the union of four eighths `pin (1/4) 0` (two of each hand: the eighth, its mirror image in `x = 1`, the mirror images of both in
+the base plane `z = -1`; eleven faces, 74-74) -/
+def union9XXII : Set Space := convexHull ℝ {!₂[0, 0, (-2)], !₂[0, 0, 0], !₂[(1/2), 1, (-1)], !₂[1, (-1/2), (-1)], !₂[1, (1/2), (-3)], !₂[1, (1/2), 1], !₂[1, 1, (-2)], !₂[1, 1, 0], !₂[(3/2), 1, (-1)], !₂[2, 0, (-2)], !₂[2, 0, 0]}
+
+/-- **9-XXII: half of the eleven-faced union of four 7-XXVII** by the plane `2x - z = 3` through its 2-fold axis -/
+def goldberg9XXII : Set Space :=
+  union9XXII ∩ {z | inner ℝ (!₂[2, 0, -1] : Space) z ≤ 3}
+
+/-- the union of four eighths `pin (1/4) (1/2)` (two of each hand; eleven faces, 10(10)0-4(10)) -/
+def union9XXII1 : Set Space := convexHull ℝ {!₂[0, 0, (-3)], !₂[0, 0, 0], !₂[(1/2), 1, (-2)], !₂[(1/2), 1, (-1)], !₂[1, (-1/2), (-2)], !₂[1, (-1/2), (-1)], !₂[1, (1/2), (-4)], !₂[1, (1/2), 1], !₂[1, 1, (-3)], !₂[1, 1, 0], !₂[(3/2), 1, (-2)], !₂[(3/2), 1, (-1)], !₂[2, 0, (-3)], !₂[2, 0, 0]}
+
+/-- **9-XXII-1: half of the eleven-faced union of four 7-XXVII-1** by the plane `x/2 - 3z = 5` through its 2-fold axis -/
+def goldberg9XXII1 : Set Space :=
+  union9XXII1 ∩ {z | inner ℝ (!₂[1/2, 0, -3] : Space) z ≤ 5}
+
+/-- `Σ (k + 3) c_k`: the number of sides (or of edge ends) from counts listed triangles (degree 3) first -/
+def p5wsum (l : List ℕ) : ℕ := ((List.range l.length).zip l).foldr (fun p s => (p.1 + 3) * p.2 + s) 0
+
+/-- **Goldberg's table (1982), as printed**: edges, face counts (triangles first), vertex counts (degree 3 first), and
+whether a Brückner number is printed; rows in the order 9-I-1, 9-I-2, 9-I-3, 9-II, 9-II-0, 9-III, 9-IV, 9-V, 9-VI, 9-VII, 9-VIII, 9-IX, 9-IX-0, 9-X, 9-X-1, 9-X-2, 9-XI-1, 9-XI-2, 9-XI-0, 9-XII, 9-XII-0, 9-XIII, 9-XIV, 9-XV, 9-XVI, 9-XVII, 9-XVIII, 9-XIX, 9-XX, 9-XXI, 9-XXI-1, 9-XXII, 9-XXII-1, 9-XXIII, 9-XXIV, 9-XXV, 9-XXVI, 9-XXVII, 9-XXVIII, 9-XXIX, 9-XXX -/
+def p5Table : List (ℕ × List ℕ × List ℕ × Bool) := [
+  (16, [4, 5], [4, 5], false),
+  (16, [4, 5], [4, 5], false),
+  (16, [4, 5], [4, 5], false),
+  (16, [4, 5], [4, 5], false),
+  (15, [6, 3], [3, 4, 1], false),
+  (21, [3, 2, 2, 0, 1, 1], [14], true),
+  (21, [0, 3, 6], [14], true),
+  (21, [2, 3, 0, 4], [14], true),
+  (18, [3, 3, 3], [8, 3], false),
+  (17, [4, 4, 0, 1], [8, 0, 2], false),
+  (19, [5, 0, 1, 3], [10, 2], false),
+  (19, [3, 3, 1, 2], [11, 0, 1], false),
+  (18, [3, 3, 3], [9, 1, 1], false),
+  (20, [0, 5, 4], [12, 1], false),
+  (18, [1, 7, 1], [8, 3], false),
+  (16, [4, 5], [4, 5], false),
+  (20, [0, 5, 4], [12, 1], false),
+  (19, [0, 7, 2], [10, 2], false),
+  (16, [4, 5], [4, 5], false),
+  (19, [4, 2, 0, 3], [10, 2], false),
+  (16, [4, 5], [4, 5], false),
+  (20, [3, 1, 4, 0, 1], [12, 1], false),
+  (19, [3, 1, 5], [10, 2], false),
+  (21, [2, 1, 5, 0, 1], [14], true),
+  (21, [0, 3, 6], [14], true),
+  (19, [2, 4, 2, 1], [10, 2], false),
+  (17, [5, 1, 3], [6, 4], false),
+  (20, [3, 2, 1, 3], [12, 1], false),
+  (17, [5, 2, 1, 1], [7, 2, 1], false),
+  (16, [5, 3, 1], [4, 5], false),
+  (19, [0, 7, 2], [10, 2], false),
+  (17, [3, 5, 1], [6, 4], false),
+  (19, [0, 7, 2], [10, 2], false),
+  (17, [4, 3, 2], [6, 4], false),
+  (15, [6, 3], [4, 2, 2], false),
+  (15, [6, 3], [5, 0, 3], false),
+  (17, [2, 7], [7, 2, 1], false),
+  (19, [0, 8, 0, 1], [10, 2], false),
+  (19, [2, 5, 1, 0, 1], [10, 2], false),
+  (18, [4, 3, 1, 0, 1], [9, 1, 1], false),
+  (17, [4, 4, 0, 1], [6, 4], false)]
+
+end Enneahedra
+
+-- END DEFINITIONS
+
+namespace Enneahedra
+
+open Set
+
+theorem goldberg9I1_fillsSpace : FillsSpace goldberg9I1 := by
   sorry
 
-theorem goldberg8II_fillsSpace : FillsSpace goldberg8II := by
+theorem goldberg9I2_fillsSpace : FillsSpace goldberg9I2 := by
   sorry
 
-theorem goldberg8III_fillsSpace : FillsSpace goldberg8III := by
+theorem goldberg9I3_fillsSpace : FillsSpace goldberg9I3 := by
   sorry
 
-theorem goldberg8IIs_fillsSpace (t r : ℝ) (hn : ¬ (t = 0 ∧ r = 0)) : FillsSpace (goldberg8IIs t r) := by
+theorem goldberg9II_fillsSpace (lam : ℝ) (hl : 0 < lam) : FillsSpace (goldberg9II lam) := by
   sorry
 
-theorem goldberg8IIIs_fillsSpace (t r : ℝ) (hn : ¬ (t = 0 ∧ r = 0)) : FillsSpace (goldberg8IIIs t r) := by
+theorem goldberg9II0_fillsSpace (lam : ℝ) (hl : 0 < lam) : FillsSpace (goldberg9II0 lam) := by
   sorry
 
-theorem goldberg8IV_fillsSpace {w b c L dx : ℝ} (hw : 0 < w) (hb : 0 < b) (hc : 0 < c) (hL : 0 < L) {n₀ n₁ n₂ d : ℝ} (hn : ¬ (n₀ = 0 ∧ n₁ = 0 ∧ n₂ = 0)) (hd : 2 * d = n₀ * dx + n₂ * L) : FillsSpace (goldberg8IV w b c L dx n₀ n₁ n₂ d) := by
+theorem goldberg9III_fillsSpace {w b c L dx : ℝ} (hw : 0 < w) (hb : 0 < b) (hc : 0 < c) (hL : 0 < L) : FillsSpace (goldberg9III w b c L dx) := by
   sorry
 
-theorem goldberg8V_fillsSpace (lam : ℝ) (hl : 0 < lam) : FillsSpace (goldberg8V lam) := by
+theorem goldberg9IV_fillsSpace : FillsSpace goldberg9IV := by
   sorry
 
-theorem goldberg8XXIX_fillsSpace (lam : ℝ) (hl : 0 < lam) {n : Space} (hn : n ≠ 0) : FillsSpace (goldberg8XXIX lam n) := by
+theorem goldberg9V_fillsSpace : FillsSpace goldberg9V := by
   sorry
 
-theorem goldberg8VI_fillsSpace : FillsSpace goldberg8VI := by
+theorem goldberg9VI_fillsSpace : FillsSpace goldberg9VI := by
   sorry
 
-theorem goldberg8VI_image {s k : ℝ} (h : s * s * (s + 3 * k) ≠ 0) : FillsSpace (axisMap s k '' goldberg8VI) := by
+theorem goldberg9VII_fillsSpace : FillsSpace goldberg9VII := by
   sorry
 
-theorem goldberg8VI0_fillsSpace : FillsSpace goldberg8VI0 := by
+theorem goldberg9VIII_fillsSpace : FillsSpace goldberg9VIII := by
   sorry
 
-theorem goldberg8VI0_image (A : Space ≃L[ℝ] Space) : FillsSpace (A '' goldberg8VI0) := by
+theorem goldberg9IX_fillsSpace : FillsSpace goldberg9IX := by
   sorry
 
-theorem goldberg8VII1_fillsSpace {a b : ℝ} (hn : ¬ (a = 0 ∧ b = 0)) : FillsSpace (goldberg8VII1 a b) := by
+theorem goldberg9IX0_fillsSpace : FillsSpace goldberg9IX0 := by
   sorry
 
-theorem goldberg8VII2_fillsSpace {a b : ℝ} (hn : ¬ (a = 0 ∧ b = 0)) : FillsSpace (goldberg8VII2 a b) := by
+theorem goldberg9X_fillsSpace {a b u w L : ℝ} (ha : 0 < a) (hb : 0 < b) (hu : 0 < u) (hw : 0 < w) (hL : 0 ≤ L) : FillsSpace (goldberg9X a b u w L) := by
   sorry
 
-theorem goldberg8VII3_fillsSpace {a b : ℝ} (hn : ¬ (a = 0 ∧ b = 0)) : FillsSpace (goldberg8VII3 a b) := by
+theorem goldberg9X1_fillsSpace {a b u w L : ℝ} (ha : 0 < a) (hb : 0 < b) (hu : 0 < u) (hw : 0 < w) (hL : 0 ≤ L) : FillsSpace (goldberg9X1 a b u w L) := by
   sorry
 
-theorem goldberg8VIII_fillsSpace : FillsSpace goldberg8VIII := by
+theorem goldberg9XI0_fillsSpace : FillsSpace goldberg9XI0 := by
   sorry
 
-theorem goldberg8VIII_image (A : Space ≃L[ℝ] Space) (hA : ∀ z, A (swapXY z) = swapXY (A z)) : FillsSpace (A '' goldberg8VIII) := by
+theorem goldberg9XI1_fillsSpace : FillsSpace goldberg9XI1 := by
   sorry
 
-theorem goldberg8IX_fillsSpace {a b u w L : ℝ} (ha : 0 < a) (hb : 0 < b) (hu : 0 < u) (hw : 0 < w) (hL : 0 ≤ L) : FillsSpace (goldberg8IX a b u w L) := by
+theorem goldberg9XI2_fillsSpace : FillsSpace goldberg9XI2 := by
   sorry
 
-theorem goldberg8IXa_fillsSpace : FillsSpace goldberg8IXa := by
+theorem goldberg9XII_fillsSpace {u L p q : ℝ} (hu : 0 < u) (hL : 0 ≤ L) (hp : p ≠ 0) (hq : q ≠ 0) : FillsSpace (goldberg9XII u L p q) := by
   sorry
 
-theorem goldberg8IXa_image {a p q r s : ℝ} (h : a * (p * s - q * r) ≠ 0) : FillsSpace (yzMap a p q r s '' goldberg8IXa) := by
+theorem goldberg9XIX_fillsSpace : FillsSpace goldberg9XIX := by
   sorry
 
-theorem goldberg8X_fillsSpace : FillsSpace goldberg8X := by
+theorem goldberg9XX_fillsSpace : FillsSpace goldberg9XX := by
   sorry
 
-theorem goldberg8XI_fillsSpace : FillsSpace goldberg8XI := by
+theorem goldberg9XXI_fillsSpace : FillsSpace goldberg9XXI := by
   sorry
 
-theorem goldberg8XII_fillsSpace : FillsSpace goldberg8XII := by
+theorem goldberg9XXI1_fillsSpace : FillsSpace goldberg9XXI1 := by
   sorry
 
-theorem goldberg8XIII_fillsSpace : FillsSpace goldberg8XIII := by
+theorem goldberg9XXII_fillsSpace : FillsSpace goldberg9XXII := by
   sorry
 
-theorem goldberg13III_fillsSpace : FillsSpace goldberg13III := by
+theorem goldberg9XXII1_fillsSpace : FillsSpace goldberg9XXII1 := by
   sorry
 
-theorem goldberg13III_image {a c : ℝ} (ha : a ≠ 0) (hc : c ≠ 0) : FillsSpace (diagMap a c '' goldberg13III) := by
+theorem p5Table_length : p5Table.length = 41 := by
   sorry
 
-theorem goldberg8XIV_fillsSpace : FillsSpace goldberg8XIV := by
+theorem p5Table_rows : ∀ r ∈ p5Table, r.2.1.sum = 9 ∧ p5wsum r.2.1 = 2 * r.1 ∧ r.2.2.1.sum + 7 = r.1 ∧ p5wsum r.2.2.1 = 2 * r.1 := by
   sorry
 
-theorem goldberg8XIV_image {a c : ℝ} (ha : a ≠ 0) (hc : c ≠ 0) : FillsSpace (diagMap a c '' goldberg8XIV) := by
+theorem p5Table_bruckner : ∀ r ∈ p5Table, r.2.2.2 = true → r.2.2.1 = [14] := by
   sorry
 
-theorem goldberg8XV_fillsSpace : FillsSpace goldberg8XV := by
+theorem p5Table_formulas : (p5Table.map fun r => (r.2.1, r.2.2.1)).dedup.length = 31 := by
   sorry
 
-theorem goldberg8XVI_fillsSpace : FillsSpace goldberg8XVI := by
+theorem p5Table_formulas_ne_thirty : (p5Table.map fun r => (r.2.1, r.2.2.1)).dedup.length ≠ 30 := by
   sorry
 
-theorem goldberg8XVII_fillsSpace : FillsSpace goldberg8XVII := by
+theorem p5_control_edges : p5wsum [0, 3, 6] ≠ 2 * 22 := by
   sorry
 
-theorem goldberg8XVIII_fillsSpace : FillsSpace goldberg8XVIII := by
-  sorry
-
-theorem goldberg8XIX_fillsSpace : FillsSpace goldberg8XIX := by
-  sorry
-
-theorem goldberg8XX_fillsSpace : FillsSpace goldberg8XX := by
-  sorry
-
-theorem goldberg8XX_image {a c : ℝ} (ha : a ≠ 0) (hc : c ≠ 0) : FillsSpace (diagMap a c '' goldberg8XX) := by
-  sorry
-
-theorem goldberg8XXI_fillsSpace : FillsSpace goldberg8XXI := by
-  sorry
-
-theorem goldberg8XXI_image {a c : ℝ} (ha : a ≠ 0) (hc : c ≠ 0) : FillsSpace (diagMap a c '' goldberg8XXI) := by
-  sorry
-
-theorem goldberg8XXI1_fillsSpace : FillsSpace goldberg8XXI1 := by
-  sorry
-
-theorem goldberg8XXI1_image {a c : ℝ} (ha : a ≠ 0) (hc : c ≠ 0) : FillsSpace (diagMap a c '' goldberg8XXI1) := by
-  sorry
-
-theorem goldberg8XXIV_fillsSpace {f H h : ℝ} (hf0 : 0 ≤ f) (hf1 : f ≤ 1 / 2) (hH : 0 < H) (hh : 0 < h) (hhH : h ≤ H) : FillsSpace (goldberg8XXIV f H h) := by
-  sorry
-
-theorem goldberg8XXV_fillsSpace {f H h : ℝ} (hf0 : 0 ≤ f) (hf1 : f ≤ 1 / 2) (hH : 0 < H) (hh : 0 < h) (hhH : h ≤ H) : FillsSpace (goldberg8XXV f H h) := by
-  sorry
-
-theorem goldberg8XXVI_fillsSpace {f H h : ℝ} (hf0 : 0 ≤ f) (hf1 : f ≤ 1 / 2) (hH : 0 < H) (hh : 0 < h) (hhH : h ≤ H) : FillsSpace (goldberg8XXVI f H h) := by
-  sorry
-
-theorem goldberg8XXVII_fillsSpace : FillsSpace goldberg8XXVII := by
-  sorry
-
-theorem goldberg8XXVII0_fillsSpace {f H h : ℝ} (hf0 : 0 ≤ f) (hf1 : f ≤ 1 / 2) (hH : 0 < H) (hh : 0 < h) (hhH : h ≤ H) : FillsSpace (goldberg8XXVII0 f H h) := by
-  sorry
-
-theorem goldberg8XXVIII_fillsSpace {H : ℝ} (hH : 0 < H) (k : ℝ) : FillsSpace (goldberg8XXVIII H k) := by
-  sorry
-
-theorem goldberg8XXXI_fillsSpace : FillsSpace goldberg8XXXI := by
-  sorry
-
-theorem goldberg8XXXII_fillsSpace : FillsSpace goldberg8XXXII := by
-  sorry
-
-theorem goldberg8XXXIII_fillsSpace : FillsSpace goldberg8XXXIII := by
-  sorry
-
-theorem goldberg8XXXIV_fillsSpace : FillsSpace goldberg8XXXIV := by
-  sorry
-
-theorem goldberg8XXXV_fillsSpace : FillsSpace goldberg8XXXV := by
-  sorry
-
-theorem goldberg7XXXVI_fillsSpace : FillsSpace goldberg7XXXVI := by
-  sorry
-
-end Octahedra
+end Enneahedra
 
 end GoldbergRevisited
