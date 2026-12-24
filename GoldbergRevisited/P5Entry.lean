@@ -11,6 +11,7 @@ public import GoldbergRevisited.P5Join
 public import GoldbergRevisited.P5Tri17
 public import GoldbergRevisited.P5Tri18
 public import GoldbergRevisited.P5Tri30
+public import GoldbergRevisited.P5Stretch  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

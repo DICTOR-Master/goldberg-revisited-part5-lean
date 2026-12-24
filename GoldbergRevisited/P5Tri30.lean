@@ -4,6 +4,7 @@ public import GoldbergRevisited.Tiling
 public import GoldbergRevisited.HexaBasic
 public import GoldbergRevisited.CubePyramid
 public import GoldbergRevisited.P5Ennea
+public import GoldbergRevisited.P5Stretch
 public import GoldbergRevisited.P5Tri18  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
@@ -137,6 +138,54 @@ theorem goldberg9XXX_fillsSpace : FillsSpace goldberg9XXX :=
   fillsSpace_half union9XXX_fillsSpace (by rw [union9XXX]; exact (Set.toFinite _).isCompact_convexHull (𝕜 := ℝ)) (by rw [union9XXX]; exact convex_convexHull ℝ _) p5t30S
     (image_eq_of_invol p5t30S_invol p5t30S_sub) p5t30S_invol (ne_zero_of_coord 0 (by simp)) 6
     (fun z => by rw [p5t30S_apply]; simp [inner3]; ring)
+
+
+/-- the stretch along `(1,1,1)` commutes with the six motions -/
+theorem p5t30_commute (a : ℝ) (ha : a ≠ 0) (k : Fin 6) (z : Space) :
+    (p5t30Mots k).linR (stretchL a ha z) = stretchL a ha ((p5t30Mots k).linR z) := by
+  rw [stretchL_apply, stretchL_apply]
+  ext i; fin_cases k <;> fin_cases i <;> simp [Mot.linR_apply, p5t30Mots, Octahedra.stretch111] <;> first | ring1 | (left; ring1)
+
+/-- the stretched twelve-faced union fills space: the image of the member under the stretch by `a > 0` along the axis of the prism -/
+theorem union9XXX_stretch_fillsSpace {a : ℝ} (ha : 0 < a) : FillsSpace (Octahedra.stretch111 a '' union9XXX) := by
+  rw [stretchL_coe a ha.ne', ← p5t30Cert_piece]
+  exact Cert.fillsSpace_image p5t30Cert p5t30Cert_check _ (p5t30_commute a ha.ne')
+
+/-- **9-XXX of every height fills space**: the image of the member under the stretch by `a > 0` along the axis of the prism -/
+theorem goldberg9XXX_stretch_fillsSpace {a : ℝ} (ha : 0 < a) : FillsSpace (Octahedra.stretch111 a '' goldberg9XXX) := by
+  have ha' : a ≠ 0 := ha.ne'
+  let N : Space := !₂[(-1) + (a⁻¹ - 1) * (-1), (-4) + (a⁻¹ - 1) * (-1), 2 + (a⁻¹ - 1) * (-1)]
+  let σ : Space ≃ᵃⁱ[ℝ] Space := isoR p5t30M p5t30M_ortho (Octahedra.stretch111 a !₂[(-2), (-3), (-1)])
+  have hin : ∀ y : Space, inner ℝ N (Octahedra.stretch111 a y) = inner ℝ (!₂[(-1), (-4), 2] : Space) y := by
+    intro y; simp [inner3, N, Octahedra.stretch111]; field_simp; ring
+  have hconj : ∀ y : Space, σ (Octahedra.stretch111 a y) = Octahedra.stretch111 a (p5t30S y) := by
+    intro y; rw [p5t30S_apply]; ext i; fin_cases i <;> simp [σ, isoR_coord, p5t30M, Octahedra.stretch111] <;> ring
+  have hsurj : ∀ z : Space, ∃ y, Octahedra.stretch111 a y = z := fun z =>
+    ⟨(stretchL a ha').symm z, by rw [← stretchL_apply a ha']; simp⟩
+  have hset : Octahedra.stretch111 a '' goldberg9XXX = (Octahedra.stretch111 a '' union9XXX) ∩ {z | inner ℝ N z ≤ 6} := by
+    ext z; constructor
+    · rintro ⟨y, ⟨hy, hy2⟩, rfl⟩
+      exact ⟨⟨y, hy, rfl⟩, by simp only [mem_ofPred_eq] at hy2 ⊢; rw [hin]; exact hy2⟩
+    · rintro ⟨⟨y, hy, rfl⟩, hz⟩
+      exact ⟨y, ⟨hy, by simp only [mem_ofPred_eq] at hz ⊢; rw [hin] at hz; exact hz⟩, rfl⟩
+  rw [hset]
+  have hU : IsCompact union9XXX := by rw [union9XXX]; exact (Set.toFinite _).isCompact_convexHull (𝕜 := ℝ)
+  have hUv : Convex ℝ union9XXX := by rw [union9XXX]; exact convex_convexHull ℝ _
+  have hσσ : ∀ z, σ (σ z) = z := by
+    intro z; obtain ⟨y, rfl⟩ := hsurj z; rw [hconj, hconj, p5t30S_invol]
+  refine fillsSpace_half (union9XXX_stretch_fillsSpace ha)
+    (by rw [stretchL_coe a ha']; exact hU.image (stretchL a ha').continuous)
+    (by rw [stretchL_coe a ha']; exact hUv.is_linear_image (stretchL a ha').toLinearEquiv.toLinearMap.isLinear)
+    σ ?_ hσσ ?_ 6 ?_
+  · rw [image_image]
+    have : (fun y => σ (Octahedra.stretch111 a y)) = fun y => Octahedra.stretch111 a (p5t30S y) := funext hconj
+    rw [this, ← image_image (Octahedra.stretch111 a) p5t30S, image_eq_of_invol p5t30S_invol p5t30S_sub]
+  · intro h
+    have h0 : N 0 = 0 := by rw [h]; rfl
+    have h1 : N 1 = 0 := by rw [h]; rfl
+    simp [N] at h0 h1; linarith
+  · intro z; obtain ⟨y, rfl⟩ := hsurj z
+    rw [hconj, hin, hin, p5t30S_apply]; simp [inner3]; ring
 
 
 end P5Tri30

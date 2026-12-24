@@ -21,7 +21,8 @@ for every stretch along `(1,1,1)`, 9-III, 9-X, 9-X-1, 9-XII); one member elsewhe
 thirds are given in the triangular frame `hexMap : (u, v, z) ↦ (u + v/2, √3/2 · v, z)`. The table facts are statements about
 Goldberg's printed rows, given as data (`p5Table`). 9-XVII, 9-XVIII and the union behind 9-XXX are pieces of the equilateral
 triangular prism; they are given as the member of height `√6/2` (circumradius 1), scaled by `√2` and placed with the axis of the
-prism along `(1,1,1)`, where all corners are rational. The definitions block begins with the definitions of the Part I to Part IV
+prism along `(1,1,1)`, where all corners are rational; the theorems are for the image of that member under every stretch
+`Octahedra.stretch111 a`, `a > 0`, along the axis, that is for every height of the prism. The definitions block begins with the definitions of the Part I to Part IV
 entries that the statements use, word for word, because the statements use `Space`, `FillsSpace` and the parents from them.
 -/
 
@@ -890,10 +891,10 @@ theorem goldberg9XI2_fillsSpace : FillsSpace goldberg9XI2 := by
 theorem goldberg9XII_fillsSpace {u L p q : ℝ} (hu : 0 < u) (hL : 0 ≤ L) (hp : p ≠ 0) (hq : q ≠ 0) : FillsSpace (goldberg9XII u L p q) := by
   sorry
 
-theorem goldberg9XVII_fillsSpace : FillsSpace goldberg9XVII := by
+theorem goldberg9XVII_fillsSpace {a : ℝ} (ha : 0 < a) : FillsSpace (Octahedra.stretch111 a '' goldberg9XVII) := by
   sorry
 
-theorem goldberg9XVIII_fillsSpace : FillsSpace goldberg9XVIII := by
+theorem goldberg9XVIII_fillsSpace {a : ℝ} (ha : 0 < a) : FillsSpace (Octahedra.stretch111 a '' goldberg9XVIII) := by
   sorry
 
 theorem goldberg9XIX_fillsSpace : FillsSpace goldberg9XIX := by
@@ -914,7 +915,7 @@ theorem goldberg9XXII_fillsSpace : FillsSpace goldberg9XXII := by
 theorem goldberg9XXII1_fillsSpace : FillsSpace goldberg9XXII1 := by
   sorry
 
-theorem goldberg9XXX_fillsSpace : FillsSpace goldberg9XXX := by
+theorem goldberg9XXX_fillsSpace {a : ℝ} (ha : 0 < a) : FillsSpace (Octahedra.stretch111 a '' goldberg9XXX) := by
   sorry
 
 theorem p5Table_length : p5Table.length = 41 := by

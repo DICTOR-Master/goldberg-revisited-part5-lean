@@ -2,7 +2,7 @@
 sorry), GoldbergRevisited/Statement5.lean (the Enneahedra definitions, copied word for word from Challenge.lean), Solution.lean
 (proofs from the library) and comparator.json. The definitions block of Challenge.lean is the Part I-IV block of the Part IV entry
 (verbatim: Statement.lean and Statement4.lean), then namespace Enneahedra. Corner lists and cones are copied verbatim from the library
-modules that define them (P5VIII, P5IX, P5Cell13z, P5Trap12z, P5XIX, P5Join, P5Tri17, P5Tri18, P5Tri30); the table rows from the study's table_check.py.
+modules that define them (P5VIII, P5IX, P5Cell13z, P5Trap12z, P5XIX, P5Join, P5Stretch, P5Tri17, P5Tri18, P5Tri30); the table rows from the study's table_check.py.
 Usage (in the entry directory): python3 make_entry5.py <path of table_check.py>. With Claude (Anthropic)."""
 import re, os, sys, json
 LIB = 'GoldbergRevisited'
@@ -42,7 +42,8 @@ for every stretch along `(1,1,1)`, 9-III, 9-X, 9-X-1, 9-XII); one member elsewhe
 thirds are given in the triangular frame `hexMap : (u, v, z) ↦ (u + v/2, √3/2 · v, z)`. The table facts are statements about
 Goldberg's printed rows, given as data (`p5Table`). 9-XVII, 9-XVIII and the union behind 9-XXX are pieces of the equilateral
 triangular prism; they are given as the member of height `√6/2` (circumradius 1), scaled by `√2` and placed with the axis of the
-prism along `(1,1,1)`, where all corners are rational. The definitions block begins with the definitions of the Part I to Part IV
+prism along `(1,1,1)`, where all corners are rational; the theorems are for the image of that member under every stretch
+`Octahedra.stretch111 a`, `a > 0`, along the axis, that is for every height of the prism. The definitions block begins with the definitions of the Part I to Part IV
 entries that the statements use, word for word, because the statements use `Space`, `FillsSpace` and the parents from them.
 -/
 
@@ -237,15 +238,15 @@ THMS = [
  ('goldberg9XII_fillsSpace', ' {u L p q : ℝ} (hu : 0 < u) (hL : 0 ≤ L) (hp : p ≠ 0) (hq : q ≠ 0)', 'FillsSpace (goldberg9XII u L p q)',
   'have hpq : p * q - (-p) * q ≠ 0 := by\n    rw [show p * q - (-p) * q = 2 * (p * q) by ring]; exact mul_ne_zero two_ne_zero (mul_ne_zero hp hq)\n'
   '  have h := _root_.GoldbergRevisited.goldberg9XII_fillsSpace hu hL hpq\n  rw [_root_.GoldbergRevisited.goldberg9XII, _root_.GoldbergRevisited.rhomb12, p5E_image] at h\n  exact h'),
- ('goldberg9XVII_fillsSpace', '', 'FillsSpace goldberg9XVII', 'exact _root_.GoldbergRevisited.goldberg9XVII_fillsSpace'),
- ('goldberg9XVIII_fillsSpace', '', 'FillsSpace goldberg9XVIII', 'exact _root_.GoldbergRevisited.goldberg9XVIII_fillsSpace'),
+ ('goldberg9XVII_fillsSpace', ' {a : ℝ} (ha : 0 < a)', "FillsSpace (Octahedra.stretch111 a '' goldberg9XVII)", 'exact _root_.GoldbergRevisited.goldberg9XVII_stretch_fillsSpace ha'),
+ ('goldberg9XVIII_fillsSpace', ' {a : ℝ} (ha : 0 < a)', "FillsSpace (Octahedra.stretch111 a '' goldberg9XVIII)", 'exact _root_.GoldbergRevisited.goldberg9XVIII_stretch_fillsSpace ha'),
  ('goldberg9XIX_fillsSpace', '', 'FillsSpace goldberg9XIX', 'exact _root_.GoldbergRevisited.goldberg9XIX_fillsSpace'),
  ('goldberg9XX_fillsSpace', '', 'FillsSpace goldberg9XX', 'exact _root_.GoldbergRevisited.goldberg9XX_fillsSpace'),
  ('goldberg9XXI_fillsSpace', '', 'FillsSpace goldberg9XXI', 'exact _root_.GoldbergRevisited.goldberg9XXI_fillsSpace'),
  ('goldberg9XXI1_fillsSpace', '', 'FillsSpace goldberg9XXI1', 'exact _root_.GoldbergRevisited.goldberg9XXI1_fillsSpace'),
  ('goldberg9XXII_fillsSpace', '', 'FillsSpace goldberg9XXII', 'exact _root_.GoldbergRevisited.goldberg9XXII_fillsSpace'),
  ('goldberg9XXII1_fillsSpace', '', 'FillsSpace goldberg9XXII1', 'exact _root_.GoldbergRevisited.goldberg9XXII1_fillsSpace'),
- ('goldberg9XXX_fillsSpace', '', 'FillsSpace goldberg9XXX', 'exact _root_.GoldbergRevisited.goldberg9XXX_fillsSpace'),
+ ('goldberg9XXX_fillsSpace', ' {a : ℝ} (ha : 0 < a)', "FillsSpace (Octahedra.stretch111 a '' goldberg9XXX)", 'exact _root_.GoldbergRevisited.goldberg9XXX_stretch_fillsSpace ha'),
  ('p5Table_length', '', 'p5Table.length = 41', 'decide +kernel'),
  ('p5Table_rows', '', '∀ r ∈ p5Table, r.2.1.sum = 9 ∧ p5wsum r.2.1 = 2 * r.1 ∧ r.2.2.1.sum + 7 = r.1 ∧ p5wsum r.2.2.1 = 2 * r.1', 'decide +kernel'),
  ('p5Table_bruckner', '', '∀ r ∈ p5Table, r.2.2.2 = true → r.2.2.1 = [14]', 'decide +kernel'),

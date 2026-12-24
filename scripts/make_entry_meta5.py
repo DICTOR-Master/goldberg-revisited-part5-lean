@@ -24,15 +24,15 @@ NOTE = {
  'goldberg9XI1_fillsSpace': "9-XI-1: the half z <= 0 of the trapezoidal cell 12-V, " + ONE + ".",
  'goldberg9XI2_fillsSpace': "9-XI-2: the half of 12-V by the plane 4x = 3z through its 2-fold axis, " + ONE + ".",
  'goldberg9XII_fillsSpace': "9-XII and 9-XII-0: the half y <= 0 of the rhombic cell 12-III, every u > 0, L >= 0, p, q != 0 (L = 0: 9-XII-0).",
- 'goldberg9XVII_fillsSpace': "9-XVII: 8-XXVII (Part III's 7-XXIX with f = 1/4 cut by the regular hexagonal prism of inradius 1/2) joined with its mirror image in its base, equal heights; the member of height sqrt 6/2 (circumradius 1), given scaled by sqrt 2 with the prism axis along (1, 1, 1), " + ONE + ".",
- 'goldberg9XVIII_fillsSpace': "9-XVIII: 8-XXVII-0 (8-XXVII with f = 1/4 without its bottom prism) joined with its mirror image in its base, equal heights; the same position and scale, " + ONE + ".",
+ 'goldberg9XVII_fillsSpace': "9-XVII: 8-XXVII (Part III's 7-XXIX with f = 1/4 cut by the regular hexagonal prism of inradius 1/2) joined with its mirror image in its base, equal heights; the member of height sqrt 6/2 (circumradius 1), given scaled by sqrt 2 with the prism axis along (1, 1, 1), and every image of it under the stretch by a > 0 along that axis (every height of the prism; f = 1/4 and equal heights of the two parts only).",
+ 'goldberg9XVIII_fillsSpace': "9-XVIII: 8-XXVII-0 (8-XXVII with f = 1/4 without its bottom prism) joined with its mirror image in its base, equal heights; the same position and scale, and every stretch by a > 0 along the axis (every height of the prism; f = 1/4 and equal heights of the two parts only).",
  'goldberg9XIX_fillsSpace': "9-XIX: the half of the ten-faced third of the truncated octahedron by the plane x + y = z, " + ONE + ".",
  'goldberg9XX_fillsSpace': "9-XX: the half of the eleven-faced half of 16-I by the plane y = -3z, " + ONE + ".",
  'goldberg9XXI_fillsSpace': "9-XXI: the join of the eighth pin (1/4) 0 (7-XXVII) with its mirror image, " + ONE + ".",
  'goldberg9XXI1_fillsSpace': "9-XXI-1: the join of the eighth pin (1/4) (1/2) (7-XXVII-1) with its mirror image, " + ONE + ".",
  'goldberg9XXII_fillsSpace': "9-XXII: the half of the eleven-faced union of four 7-XXVII by the plane 2x - z = 3, " + ONE + ".",
  'goldberg9XXII1_fillsSpace': "9-XXII-1: the half of the eleven-faced union of four 7-XXVII-1 by the plane x/2 - 3z = 5, " + ONE + ".",
- 'goldberg9XXX_fillsSpace': "9-XXX: the half of the twelve-faced union of four 7-XXIX (f = 1/4, two of each hand) by the plane -x - 4y + 2z = 6 through its 2-fold axis; the member of height sqrt 6/2, given scaled by sqrt 2 with the prism axis along (1, 1, 1), " + ONE + ".",
+ 'goldberg9XXX_fillsSpace': "9-XXX: the half of the twelve-faced union of four 7-XXIX (f = 1/4, two of each hand) by the plane -x - 4y + 2z = 6 through its 2-fold axis; the member of height sqrt 6/2, given scaled by sqrt 2 with the prism axis along (1, 1, 1), and every stretch by a > 0 along that axis (every height of the prism; f = 1/4 only).",
  'p5Table_length': "Section 5: the table as transcribed has forty-one rows.",
  'p5Table_rows': "Section 5: every row has nine faces, face sides summing to twice the edges, vertices = edges - 7, vertex degrees summing to twice the edges.",
  'p5Table_bruckner': "Section 5: every row with a Brueckner number (five in the data) is simple with fourteen vertices.",
@@ -42,11 +42,11 @@ NOTE = {
 }
 for s in short: assert s in NOTE, s
 FILL = [s for s in short if s.endswith('_fillsSpace')]; FACT = [s for s in short if not s.endswith('_fillsSpace')]
-PARAM = ['goldberg9II_fillsSpace', 'goldberg9II0_fillsSpace', 'goldberg9III_fillsSpace', 'goldberg9X_fillsSpace', 'goldberg9X1_fillsSpace', 'goldberg9XII_fillsSpace']
+PARAM = ['goldberg9II_fillsSpace', 'goldberg9II0_fillsSpace', 'goldberg9III_fillsSpace', 'goldberg9X_fillsSpace', 'goldberg9X1_fillsSpace', 'goldberg9XII_fillsSpace', 'goldberg9XVII_fillsSpace', 'goldberg9XVIII_fillsSpace', 'goldberg9XXX_fillsSpace']
 NOT = ("9-XIII to 9-XVI (their parents 13-I and 13-I-0 are fixed only by Goldberg's two top views; a rebuild by layers of prisms "
        "over the plane-filling pentagon gives his 14-VIII but not the faces he lists for 13-I, Section 6 of the paper); 9-XXIII to "
        "9-XXIX (Koch's Dirichlet regions: Goldberg prints no coordinates, and Koch's dissertation is not available to us); the "
-       "other members of the one-member families, among them 9-XVII and 9-XVIII with parts of different heights; the edge counts "
+       "other members of the one-member families; 9-XVII, 9-XVIII and 9-XXX for pinwheel fractions other than 1/4, and 9-XVII and 9-XVIII with parts of different heights (these are not linear images of the stated member; the certificate used here takes rational numbers, one member at a time); the edge counts "
        "and face-vertex formulas of the rebuilt solids (exact Python checks, not Lean); that the hulls given for 9-XVII, 9-XVIII, "
        "9-XXI, 9-XXI-1 and behind 9-XXII, 9-XXII-1 and 9-XXX are the unions of the pieces of Parts III and IV named in their "
        "descriptions, and that the hulls cell13z and trap12V0 are 13-III-0 and 12-V-0 (exact Python checks, not Lean); Brueckner's "
@@ -160,7 +160,7 @@ automation:
 
 fidelity:
   divergences: >-
-{wrap("(1) Each symbol is given by explicit corners or cutting planes, as one realization of its family or as a parameterized family; different parameter values can give similar pieces. (2) One-member symbols cover only the member stated. (3) 9-IX and 9-IX-0 are given in the triangular frame (u, v, z) -> (u + v/2, sqrt 3/2 v, z); 9-XII through the linear map (x, y) -> (p(x - y), q(x + y)); 9-XVII, 9-XVIII and the union behind 9-XXX, pieces of the equilateral triangular prism, as the member of height sqrt 6/2 (circumradius 1) scaled by sqrt 2 and placed with the prism axis along (1, 1, 1), where the corners are rational (a similar copy fills space exactly when the piece does). (4) FillsSpace allows any isometries, reflections included. (5) The family theorems hold for every parameter value in their hypotheses (every lam > 0; every w, b, c, L > 0 and dx; every a, b, u, w > 0 and L >= 0; every u > 0, L >= 0, p, q != 0); that the set then has nine faces is checked in the paper at stated members only, and for some values it has not (the plane of 9-III misses the bases when L >= 3(b + c)); the extra members are other convex solids or the -0 members. (6) The table data p5Table is a transcription of the printed rows (edges, face counts, vertex counts, Brueckner flag), not a computation from solids.", '    ')}
+{wrap("(1) Each symbol is given by explicit corners or cutting planes, as one realization of its family or as a parameterized family; different parameter values can give similar pieces. (2) One-member symbols cover only the member stated. (3) 9-IX and 9-IX-0 are given in the triangular frame (u, v, z) -> (u + v/2, sqrt 3/2 v, z); 9-XII through the linear map (x, y) -> (p(x - y), q(x + y)); 9-XVII, 9-XVIII and the union behind 9-XXX, pieces of the equilateral triangular prism, as the member of height sqrt 6/2 (circumradius 1) scaled by sqrt 2 and placed with the prism axis along (1, 1, 1), where the corners are rational, and its images under the stretch Octahedra.stretch111 a along that axis, a > 0, which are the members of every other height (a similar copy fills space exactly when the piece does). (4) FillsSpace allows any isometries, reflections included. (5) The family theorems hold for every parameter value in their hypotheses (every lam > 0; every w, b, c, L > 0 and dx; every a, b, u, w > 0 and L >= 0; every u > 0, L >= 0, p, q != 0; every stretch a > 0); that the set then has nine faces is checked in the paper at stated members only, and for some values it has not (the plane of 9-III misses the bases when L >= 3(b + c)); the extra members are other convex solids or the -0 members. (6) The table data p5Table is a transcription of the printed rows (edges, face counts, vertex counts, Brueckner flag), not a computation from solids.", '    ')}
 
 review:
   status: "self-assessed"

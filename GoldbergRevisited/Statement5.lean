@@ -1,7 +1,7 @@
 module
 
 public import GoldbergRevisited.Statement
-public import GoldbergRevisited.P5IX  -- lane import (scripts/chain_all.py)
+public import GoldbergRevisited.P5IXz  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

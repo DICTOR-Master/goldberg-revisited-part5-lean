@@ -4,6 +4,7 @@ public import GoldbergRevisited.Tiling
 public import GoldbergRevisited.HexaBasic
 public import GoldbergRevisited.CubePyramid
 public import GoldbergRevisited.P5Ennea
+public import GoldbergRevisited.P5Stretch
 public import GoldbergRevisited.P5Tri17  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
@@ -108,6 +109,18 @@ theorem p5t18Cert_piece : p5t18Cert.piece = goldberg9XVIII := by
 
 /-- **9-XVIII fills space** -/
 theorem goldberg9XVIII_fillsSpace : FillsSpace goldberg9XVIII := p5t18Cert_piece ▸ Cert.fillsSpace p5t18Cert_check
+
+
+/-- the stretch along `(1,1,1)` commutes with the six motions -/
+theorem p5t18_commute (a : ℝ) (ha : a ≠ 0) (k : Fin 6) (z : Space) :
+    (p5t18Mots k).linR (stretchL a ha z) = stretchL a ha ((p5t18Mots k).linR z) := by
+  rw [stretchL_apply, stretchL_apply]
+  ext i; fin_cases k <;> fin_cases i <;> simp [Mot.linR_apply, p5t18Mots, Octahedra.stretch111] <;> first | ring1 | (left; ring1)
+
+/-- **9-XVIII of every height fills space**: the image of the member under the stretch by `a > 0` along the axis of the prism -/
+theorem goldberg9XVIII_stretch_fillsSpace {a : ℝ} (ha : 0 < a) : FillsSpace (Octahedra.stretch111 a '' goldberg9XVIII) := by
+  rw [stretchL_coe a ha.ne', ← p5t18Cert_piece]
+  exact Cert.fillsSpace_image p5t18Cert p5t18Cert_check _ (p5t18_commute a ha.ne')
 
 
 end P5Tri18
