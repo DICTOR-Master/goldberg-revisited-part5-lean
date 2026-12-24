@@ -4,6 +4,7 @@ public import GoldbergRevisited.Tiling
 public import GoldbergRevisited.HexaBasic
 public import GoldbergRevisited.CubePyramid
 public import GoldbergRevisited.P5Ennea
+public import GoldbergRevisited.P5Cell13z  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

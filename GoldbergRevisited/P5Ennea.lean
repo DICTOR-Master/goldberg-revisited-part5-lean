@@ -8,6 +8,7 @@ public import GoldbergRevisited.P4RD
 public import GoldbergRevisited.P4Trap12V
 public import GoldbergRevisited.P4Cell16Twelfths
 public import GoldbergRevisited.P4Images
+public import GoldbergRevisited.P4Slice6  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

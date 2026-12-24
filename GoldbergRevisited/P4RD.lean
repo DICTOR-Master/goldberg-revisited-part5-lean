@@ -1,6 +1,7 @@
 module
 
 public import GoldbergRevisited.P4Cell12
+public import GoldbergRevisited.HeptaStretch  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

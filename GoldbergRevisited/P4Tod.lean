@@ -1,6 +1,7 @@
 module
 
 public import GoldbergRevisited.P4RD
+public import GoldbergRevisited.P4Pencil  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

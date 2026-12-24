@@ -1,6 +1,7 @@
 module
 
 public import GoldbergRevisited.P4Frame
+public import GoldbergRevisited.P4Cell12Asym  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 
