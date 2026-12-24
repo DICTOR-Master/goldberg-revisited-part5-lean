@@ -52,10 +52,11 @@ NOTE = {
 for s in short: assert s in NOTE, s
 FILL = [s for s in short if s.endswith('_fillsSpace') and s != 'further_fillsSpace']; FACT = [s for s in short if not s.endswith('_fillsSpace')]
 assert len(FILL) == 35 and len(short) == 42
-LIBX = ("Proved but not compared, in the separate library `GoldbergFurther` (modules P5KB to P5KD; not a default target and not imported by `Solution`; `lake build GoldbergFurther` builds it, one module at a time), three more nine-faced "
+LIBX = ("Proved but not compared, in the separate library `GoldbergFurther` (modules P5KB to P5KF; not a default target and not imported by `Solution`; `lake build GoldbergFurther` builds it, one module at a time), five more nine-faced "
         "Dirichlet regions that are not in Goldberg's table and may occur in Koch's dissertation (1972), which we have not seen: "
         "`ennea252_38_fillsSpace` (Pn-3m, no. 224, origin at -43m, point (1/12, 1/3, 1/3); 252-38, 18 edges), `ennea1125_127_fillsSpace` (I432, point (1/24, 7/24, 5/12); 1125-127, 17 edges), "
-        "`ennea36_143_fillsSpace` (I-43d, no. 220, point (0, 0, 1/8); 36-143, 15 edges). The last two of the eight (1026-135 and 216-135, I4_132, points (1/24, 5/24, 7/24) and (1/12, 1/3, 1/3)) are not in Lean here.")
+        "`ennea36_143_fillsSpace` (I-43d, no. 220, point (0, 0, 1/8); 36-143, 15 edges), `ennea1026_135_fillsSpace` (I4_132, point (1/24, 5/24, 7/24); 1026-135, 16 edges), "
+        "`ennea216_135_fillsSpace` (I4_132, point (1/12, 1/3, 1/3); 216-135, 16 edges).")
 PARAM = ['goldberg9II_fillsSpace', 'goldberg9II0_fillsSpace', 'goldberg9III_fillsSpace', 'goldberg9X_fillsSpace', 'goldberg9X1_fillsSpace', 'goldberg9XII_fillsSpace', 'goldberg9XVII_fillsSpace', 'goldberg9XVIII_fillsSpace', 'goldberg9XXX_fillsSpace']
 NOT = ("9-XIII to 9-XVI (their parents 13-I and 13-I-0 are fixed only by Goldberg's two top views; a rebuild by layers of prisms "
        "over the plane-filling pentagon gives his 14-VIII but not the faces he lists for 13-I, Section 6 of the paper); the "
