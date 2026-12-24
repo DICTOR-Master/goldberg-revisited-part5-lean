@@ -929,6 +929,34 @@ def union9XXX : Set Space := convexHull ℝ {!₂[(-5/2), (-15/4), (-11/4)], !�
 def goldberg9XXX : Set Space :=
   union9XXX ∩ {z | inner ℝ (!₂[-1, -4, 2] : Space) z ≤ 6}
 
+/-- **9-XXIII** (Koch 9/10-1): the Dirichlet region of the point `(0, 0, 1/4)` in its orbit under the cubic space group I4_132 (no. 214; cell edge 1) -/
+def goldberg9XXIII : Set Space := convexHull ℝ {!₂[(-3/8), (-1/8), (1/8)], !₂[(-3/8), (1/8), (3/8)], !₂[(-1/8), (-1/8), (-1/8)], !₂[(-1/8), (-1/8), (3/8)], !₂[(-1/8), (1/8), (1/8)], !₂[(-1/8), (1/8), (5/8)], !₂[(1/8), (-1/8), (1/8)], !₂[(1/8), (-1/8), (3/8)], !₂[(1/8), (1/8), (1/8)], !₂[(1/8), (1/8), (3/8)]}
+
+/-- **9-XXIV** (Koch 9/8-1): the Dirichlet region of the point `(1/12, 1/4, 5/12)` in its orbit under I432 (no. 211) -/
+def goldberg9XXIV : Set Space := convexHull ℝ {!₂[(-1/8), (1/4), (3/8)], !₂[0, 0, 0], !₂[0, 0, (1/2)], !₂[0, (1/2), (1/2)], !₂[(1/8), (1/4), (5/8)], !₂[(1/8), (3/8), (1/4)], !₂[(1/4), (1/8), (3/8)], !₂[(1/2), (1/2), (1/2)]}
+
+/-- **9-XXV** (Koch 9/8-2): the Dirichlet region of the point `(1/12, 1/6, 1/4)` in its orbit under Fm-3c (no. 226, origin at a point 432) -/
+def goldberg9XXV : Set Space := convexHull ℝ {!₂[(-1/20), (3/20), (1/4)], !₂[0, 0, 0], !₂[0, 0, (1/2)], !₂[0, (1/4), (1/4)], !₂[(1/20), (1/4), (3/20)], !₂[(1/20), (1/4), (7/20)], !₂[(3/20), (1/20), (1/4)], !₂[(1/4), (1/4), (1/4)]}
+
+/-- **9-XXVI** (Koch 9/10-2): the Dirichlet region of the point `(1/12, 1/3, 1/3)` in its orbit under I-43m (no. 217) -/
+def goldberg9XXVI : Set Space := convexHull ℝ {!₂[(-1/7), (3/7), (3/7)], !₂[0, 0, 0], !₂[0, (1/4), (1/2)], !₂[0, (1/2), (1/4)], !₂[0, (1/2), (1/2)], !₂[(1/14), (1/14), (5/14)], !₂[(1/14), (5/14), (1/14)], !₂[(1/7), (3/7), (4/7)], !₂[(1/7), (4/7), (3/7)], !₂[(1/2), (1/2), (1/2)]}
+
+/-- **9-XXVII** (Koch 9/12-2): the Dirichlet region of the point `(1/12, 1/12, 1/4)` in its orbit under I-43m (no. 217) -/
+def goldberg9XXVII : Set Space := convexHull ℝ {!₂[(-1/5), (1/5), (1/5)], !₂[(-3/22), (3/22), (5/11)], !₂[0, 0, 0], !₂[0, 0, (1/2)], !₂[0, (1/4), (1/2)], !₂[(1/22), (4/11), (4/11)], !₂[(3/22), (-3/22), (5/11)], !₂[(3/22), (3/22), (6/11)], !₂[(1/5), (-1/5), (1/5)], !₂[(1/4), 0, (1/2)], !₂[(3/10), (3/10), (3/10)], !₂[(4/11), (1/22), (4/11)]}
+
+/-- **9-XXVIII**: the half of 9-XXIII by the plane `y = 0` through its 2-fold axis -/
+def goldberg9XXVIII : Set Space := goldberg9XXIII ∩ {z | inner ℝ (!₂[0, 1, 0] : Space) z ≤ 0}
+
+/-- **9-XXIX**: the half of 9-XXIV by the plane `2x + y + 2z = 5/4` through its 2-fold axis -/
+def goldberg9XXIX : Set Space := goldberg9XXIV ∩ {z | inner ℝ (!₂[2, 1, 2] : Space) z ≤ (5/4)}
+
+/-- not in Goldberg's table (11124-2(10), 19 edges): the half of 9-XXIII by the plane `-2y + z = 1/4` through its 2-fold axis -/
+def ennea11124_2_10 : Set Space := goldberg9XXIII ∩ {z | inner ℝ (!₂[0, (-2), 1] : Space) z ≤ (1/4)}
+/-- not in Goldberg's table (10053-119, 18 edges): the half of 9-XXIV by the plane `x - y + z = 1/4` through its 2-fold axis -/
+def ennea10053_119 : Set Space := goldberg9XXIV ∩ {z | inner ℝ (!₂[1, (-1), 1] : Space) z ≤ (1/4)}
+/-- not in Goldberg's table (153-127, 17 edges): the Dirichlet region of the point `(0, 0, 1/8)` in its orbit under I2_13 (no. 199) -/
+def ennea153_127 : Set Space := convexHull ℝ {!₂[(-1/3), (-1/6), (1/6)], !₂[(-5/16), 0, (1/4)], !₂[(-1/4), (-1/4), (1/4)], !₂[(-1/4), (-3/16), 0], !₂[(-1/4), 0, 0], !₂[(-1/4), (1/4), (1/4)], !₂[(-1/6), (-1/6), (-1/6)], !₂[0, (-1/4), 0], !₂[(1/4), (-1/4), (1/4)], !₂[(1/4), (1/4), (1/4)]}
+
 /-- `Σ (k + 3) c_k`: the number of sides (or of edge ends) from counts listed triangles (degree 3) first -/
 def p5wsum (l : List ℕ) : ℕ := ((List.range l.length).zip l).foldr (fun p s => (p.1 + 3) * p.2 + s) 0
 

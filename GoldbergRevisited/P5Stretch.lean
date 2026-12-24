@@ -2,7 +2,7 @@ module
 
 public import GoldbergRevisited.Tiling
 public import GoldbergRevisited.Split
-public import GoldbergRevisited.P4Entry  -- lane import (scripts/chain_all.py)
+public import GoldbergRevisited.P5Ennea  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

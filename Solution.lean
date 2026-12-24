@@ -117,6 +117,30 @@ theorem goldberg9XXII1_fillsSpace : FillsSpace goldberg9XXII1 := by
 theorem goldberg9XXX_fillsSpace {a : ℝ} (ha : 0 < a) : FillsSpace (Octahedra.stretch111 a '' goldberg9XXX) := by
   exact _root_.GoldbergRevisited.goldberg9XXX_stretch_fillsSpace ha
 
+theorem goldberg9XXIII_fillsSpace : FillsSpace goldberg9XXIII := by
+  exact _root_.GoldbergRevisited.goldberg9XXIII_fillsSpace
+
+theorem goldberg9XXIV_fillsSpace : FillsSpace goldberg9XXIV := by
+  exact _root_.GoldbergRevisited.goldberg9XXIV_fillsSpace
+
+theorem goldberg9XXV_fillsSpace : FillsSpace goldberg9XXV := by
+  exact _root_.GoldbergRevisited.goldberg9XXV_fillsSpace
+
+theorem goldberg9XXVI_fillsSpace : FillsSpace goldberg9XXVI := by
+  exact _root_.GoldbergRevisited.goldberg9XXVI_fillsSpace
+
+theorem goldberg9XXVII_fillsSpace : FillsSpace goldberg9XXVII := by
+  exact _root_.GoldbergRevisited.goldberg9XXVII_fillsSpace
+
+theorem goldberg9XXVIII_fillsSpace : FillsSpace goldberg9XXVIII := by
+  exact _root_.GoldbergRevisited.goldberg9XXVIII_fillsSpace
+
+theorem goldberg9XXIX_fillsSpace : FillsSpace goldberg9XXIX := by
+  exact _root_.GoldbergRevisited.goldberg9XXIX_fillsSpace
+
+theorem further_fillsSpace : FillsSpace ennea11124_2_10 ∧ FillsSpace ennea10053_119 ∧ FillsSpace ennea153_127 := by
+  exact ⟨_root_.GoldbergRevisited.ennea11124_2_10_fillsSpace, _root_.GoldbergRevisited.ennea10053_119_fillsSpace, _root_.GoldbergRevisited.ennea153_127_fillsSpace⟩
+
 theorem p5Table_length : p5Table.length = 41 := by
   decide +kernel
 

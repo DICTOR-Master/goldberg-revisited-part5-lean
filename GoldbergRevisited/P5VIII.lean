@@ -1,7 +1,7 @@
 module
 
 public import GoldbergRevisited.P4Cell16Twelfths
-public import GoldbergRevisited.P5Ennea  -- lane import (scripts/chain_all.py)
+public import GoldbergRevisited.P5IX  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

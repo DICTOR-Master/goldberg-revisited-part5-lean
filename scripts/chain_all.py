@@ -12,7 +12,8 @@ lib = 'GoldbergRevisited'; TAG = '-- lane import (scripts/chain_all.py)'
 HEAVY = ['P4Gable', 'P4HexPrisms', 'P4Join21i', 'P4Join21', 'P4Trap12V', 'P5Trap12z', 'P4Tod', 'P4Cell13',
          'Hepta7XXIX', 'Hepta7XXVIII', 'P5Cell13z', 'P4Cell16', 'P4Cell12Asym', 'P4TruncOct', 'Statement', 'P4Bee',
          'Hepta7XXVII', 'P4Cell16Twelfths', 'Hepta7XXII', 'P4Fused', 'Hepta7XXXIV', 'Hepta7XXXII', 'Penta5V', 'P4Pencil',
-         'P5Join', 'P5Tri17', 'P5Tri18', 'P5Tri30']
+         'P5Join', 'P5Tri17', 'P5Tri18', 'P5Tri30',
+         'P5K23', 'P5K23b', 'P5K24', 'P5K24b', 'P5K25', 'P5K25b', 'P5K25c', 'P5K25d', 'P5K25e', 'P5K25f', 'P5K25g', 'P5K26', 'P5K26b', 'P5K27', 'P5K27b', 'P5K27c', 'P5K27d', 'P5K27e', 'P5K27f', 'P5K27g', 'P5K27h', 'P5K27i', 'P5K27j', 'P5KA', 'P5KAb', 'P5KAc', 'P5KAd', 'P5KAe', 'P5KAf']
 mods = sorted(f[:-5] for f in os.listdir(lib) if f.endswith('.lean'))
 src = {}
 for m in mods:

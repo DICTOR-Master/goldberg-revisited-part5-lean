@@ -11,6 +11,11 @@ rev = "v4.35.0-rc2"
 name = "GoldbergRevisited"
 globs = ["GoldbergRevisited.+"]
 
+# further nine-faced space-fillers (not a default target, not imported by Solution): lake build GoldbergFurther
+[[lean_lib]]
+name = "GoldbergFurther"
+globs = ["GoldbergFurther.+"]
+
 [[lean_lib]]
 name = "Challenge"
 roots = ["Challenge"]

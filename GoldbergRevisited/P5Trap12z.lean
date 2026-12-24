@@ -2,7 +2,7 @@ module
 
 public import GoldbergRevisited.P4Trap12V
 public import GoldbergRevisited.P5Ennea
-public import GoldbergRevisited.P5Join  -- lane import (scripts/chain_all.py)
+public import GoldbergRevisited.P5KAf  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

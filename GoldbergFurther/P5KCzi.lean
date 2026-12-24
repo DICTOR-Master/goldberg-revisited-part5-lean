@@ -1,0 +1,44 @@
+module
+
+public import GoldbergFurther.P5KCzh
+
+@[expose] public section
+
+/-!
+# The further nine-faced space-filler 1125-127, a Dirichlet region of the group I432, fills space (part 34)
+
+Part 34 of the separation check of `p5kcCert` (module `P5KC`): copies 14 to 14.
+-/
+
+namespace GoldbergRevisited
+
+open Set
+
+section P5KCzi
+
+
+theorem p5kcCert_c14_8 : p5kcCert.sepCell ⟨14, by decide⟩ ⟨8, by decide⟩ = true := by decide +kernel
+
+theorem p5kcCert_c14_9 : p5kcCert.sepCell ⟨14, by decide⟩ ⟨9, by decide⟩ = true := by decide +kernel
+
+theorem p5kcCert_c14_10 : p5kcCert.sepCell ⟨14, by decide⟩ ⟨10, by decide⟩ = true := by decide +kernel
+
+theorem p5kcCert_c14_11 : p5kcCert.sepCell ⟨14, by decide⟩ ⟨11, by decide⟩ = true := by decide +kernel
+
+theorem p5kcCert_c14_12 : p5kcCert.sepCell ⟨14, by decide⟩ ⟨12, by decide⟩ = true := by decide +kernel
+
+theorem p5kcCert_c14_13 : p5kcCert.sepCell ⟨14, by decide⟩ ⟨13, by decide⟩ = true := by decide +kernel
+
+theorem p5kcCert_c14_14 : p5kcCert.sepCell ⟨14, by decide⟩ ⟨14, by decide⟩ = true := by decide +kernel
+
+theorem p5kcCert_c14_15 : p5kcCert.sepCell ⟨14, by decide⟩ ⟨15, by decide⟩ = true := by decide +kernel
+
+theorem p5kcCert_c14_16 : p5kcCert.sepCell ⟨14, by decide⟩ ⟨16, by decide⟩ = true := by decide +kernel
+
+theorem p5kcCert_c14_17 : p5kcCert.sepCell ⟨14, by decide⟩ ⟨17, by decide⟩ = true := by decide +kernel
+
+theorem p5kcCert_c14_18 : p5kcCert.sepCell ⟨14, by decide⟩ ⟨18, by decide⟩ = true := by decide +kernel
+
+end P5KCzi
+
+end GoldbergRevisited
