@@ -8,6 +8,9 @@ public import GoldbergRevisited.P5IXz
 public import GoldbergRevisited.P5Trap12z
 public import GoldbergRevisited.P5XIX
 public import GoldbergRevisited.P5Join
+public import GoldbergRevisited.P5Tri17
+public import GoldbergRevisited.P5Tri18
+public import GoldbergRevisited.P5Tri30
 
 @[expose] public section
 

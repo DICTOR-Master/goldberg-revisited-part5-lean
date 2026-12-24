@@ -19,8 +19,10 @@ his other papers (namespace `GoldbergRevisited.Enneahedra` below; the parents of
 `GoldbergRevisited.Octahedra`). Families are stated for every member where the proof covers every member (9-II and 9-II-0
 for every stretch along `(1,1,1)`, 9-III, 9-X, 9-X-1, 9-XII); one member elsewhere. The parents 13-III and 13-III-0 and their
 thirds are given in the triangular frame `hexMap : (u, v, z) ↦ (u + v/2, √3/2 · v, z)`. The table facts are statements about
-Goldberg's printed rows, given as data (`p5Table`). The definitions block begins with the Part I to Part IV definitions,
-unchanged, because the statements use `Space`, `FillsSpace` and the parents from them.
+Goldberg's printed rows, given as data (`p5Table`). 9-XVII, 9-XVIII and the union behind 9-XXX are pieces of the equilateral
+triangular prism; they are given as the member of height `√6/2` (circumradius 1), scaled by `√2` and placed with the axis of the
+prism along `(1,1,1)`, where all corners are rational. The definitions block begins with the definitions of the Part I to Part IV
+entries that the statements use, word for word, because the statements use `Space`, `FillsSpace` and the parents from them.
 -/
 
 namespace GoldbergRevisited
@@ -725,6 +727,14 @@ its axis and two opposite corners of the rhombus -/
 def goldberg9XII (u L p q : ℝ) : Set Space :=
   planarMap p q '' Octahedra.cell12 1 1 u u L ∩ {z | inner ℝ (!₂[0, 1, 0] : Space) z ≤ 0}
 
+/-- **9-XVII: two 8-XXVII fused at their bases** (one member, equal heights: Part III's 7-XXIX with `f = 1/4` cut by the regular
+hexagonal prism, joined with its mirror image in its base; height `√6/2`, scaled by `√2`, prism axis along `(1,1,1)`) -/
+def goldberg9XVII : Set Space := convexHull ℝ {!₂[(-12/5), (-17/5), (-13/5)], !₂[(-7/3), (-10/3), (-7/3)], !₂[(-2), (-2), (-2)], !₂[(-5/3), (-5/3), (-2/3)], !₂[(-8/5), (-7/5), (-3/5)], !₂[(-6/5), (-1), (-1/5)], !₂[(-1), (-1), 0], !₂[(-3/5), (-8/5), (-7/5)], !₂[(-1/5), (-6/5), (-1)], !₂[0, 0, 0], !₂[1, 0, 1], !₂[(6/5), (1/5), 1]}
+
+/-- **9-XVIII: two 8-XXVII-0 fused at their bases** (one member, equal heights: 8-XXVII without its bottom prism, joined with its
+mirror image in its base; scaled by `√2`, prism axis along `(1,1,1)`) -/
+def goldberg9XVIII : Set Space := convexHull ℝ {!₂[(-2), (-3), (-11/5)], !₂[(-29/15), (-44/15), (-29/15)], !₂[(-8/5), (-8/5), (-8/5)], !₂[(-19/15), (-19/15), (-4/15)], !₂[(-6/5), (-1), (-1/5)], !₂[(-1), (-1), 0], !₂[(-1/5), (-6/5), (-1)], !₂[0, 0, 0], !₂[1, 0, 1], !₂[(6/5), (1/5), 1]}
+
 /-- the 120-degree wedge about `(1,1,1)` between the half-planes towards `(1,0,-1)` and `(0,-1,1)` -/
 def p19cone : Set Space :=
   {z | 0 ≤ inner ℝ (!₂[1, (-2), 1] : Space) z} ∩ {z | 0 ≤ inner ℝ (!₂[2, (-1), (-1)] : Space) z}
@@ -757,6 +767,15 @@ def union9XXII1 : Set Space := convexHull ℝ {!₂[0, 0, (-3)], !₂[0, 0, 0], 
 /-- **9-XXII-1: half of the eleven-faced union of four 7-XXVII-1** by the plane `x/2 - 3z = 5` through its 2-fold axis -/
 def goldberg9XXII1 : Set Space :=
   union9XXII1 ∩ {z | inner ℝ (!₂[1/2, 0, -3] : Space) z ≤ 5}
+
+/-- the union of four sixths `pin3 (1/4) 0` of the equilateral triangular prism (7-XXIX, two of each hand: the sixth, its mirror
+image in a side, the mirror images of both in the base plane; twelve faces, 66-92; height `√6/2`, scaled by `√2`, prism axis along
+`(1,1,1)`) -/
+def union9XXX : Set Space := convexHull ℝ {!₂[(-5/2), (-15/4), (-11/4)], !₂[(-2), (-3), (-1)], !₂[(-2), (-2), (-2)], !₂[(-3/2), (-5/4), (-1/4)], !₂[(-1), (-3), (-2)], !₂[(-1/4), (-9/4), (-1/2)], !₂[(-1/4), (-3/2), (-5/4)], !₂[0, (-1), 1], !₂[0, 0, 0], !₂[1, (-1), 0], !₂[(3/2), (1/4), (5/4)]}
+
+/-- **9-XXX: half of the twelve-faced union of four 7-XXIX** by the plane `-x - 4y + 2z = 6` through its 2-fold axis -/
+def goldberg9XXX : Set Space :=
+  union9XXX ∩ {z | inner ℝ (!₂[-1, -4, 2] : Space) z ≤ 6}
 
 /-- `Σ (k + 3) c_k`: the number of sides (or of edge ends) from counts listed triangles (degree 3) first -/
 def p5wsum (l : List ℕ) : ℕ := ((List.range l.length).zip l).foldr (fun p s => (p.1 + 3) * p.2 + s) 0
@@ -871,6 +890,12 @@ theorem goldberg9XI2_fillsSpace : FillsSpace goldberg9XI2 := by
 theorem goldberg9XII_fillsSpace {u L p q : ℝ} (hu : 0 < u) (hL : 0 ≤ L) (hp : p ≠ 0) (hq : q ≠ 0) : FillsSpace (goldberg9XII u L p q) := by
   sorry
 
+theorem goldberg9XVII_fillsSpace : FillsSpace goldberg9XVII := by
+  sorry
+
+theorem goldberg9XVIII_fillsSpace : FillsSpace goldberg9XVIII := by
+  sorry
+
 theorem goldberg9XIX_fillsSpace : FillsSpace goldberg9XIX := by
   sorry
 
@@ -887,6 +912,9 @@ theorem goldberg9XXII_fillsSpace : FillsSpace goldberg9XXII := by
   sorry
 
 theorem goldberg9XXII1_fillsSpace : FillsSpace goldberg9XXII1 := by
+  sorry
+
+theorem goldberg9XXX_fillsSpace : FillsSpace goldberg9XXX := by
   sorry
 
 theorem p5Table_length : p5Table.length = 41 := by

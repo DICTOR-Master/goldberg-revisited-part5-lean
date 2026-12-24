@@ -3,22 +3,25 @@
 version: "v0.4"
 
 project:
-  name: "Goldberg's space-filling enneahedra: twenty-five symbols of his 1982 table fill space, and the table's arithmetic"
+  name: "Goldberg's space-filling enneahedra: thirty symbols of his 1982 table fill space, and the table's arithmetic"
   description: >-
     Michael Goldberg's table of the known convex space-filling enneahedra
     (1982) lists forty-one symbols, 9-I-1 to 9-XXX. Thirty are rebuilt
-    exactly in DICTO's Part V paper; for twenty-five of them the rebuilt
-    solid is proved to fill Euclidean 3-space in the strict sense of Parts
-    I to IV: a compact convex body with non-empty interior, and countably
-    many isometric copies cover space, have pairwise disjoint interiors
-    and are locally finite. Families are proved for every member where the
+    exactly in DICTO's Part V paper; for each of them the rebuilt solid is
+    proved to fill Euclidean 3-space in the strict sense of Parts I to IV:
+    a compact convex body with non-empty interior, and countably many
+    isometric copies cover space, have pairwise disjoint interiors and are
+    locally finite. Families are proved for every member where the
     construction has free parameters and the proof covers them; one member
     elsewhere. The arithmetic of all forty-one printed rows is decided by
     the kernel, with the count of different formulas (31, not 30 as the
-    text says). The definitions and library of DICTO's Part I to Part IV
-    entries are carried over unchanged. This formalises Theorem 1 of
-    DICTO's Part V paper (draft, 23 December 2026) for those twenty-five
-    symbols, and its Section 5 table facts.
+    text says). The definitions of DICTO's Part I to Part IV entries that
+    the statements use are carried over word for word, and their library
+    unchanged in statements and proofs (the lane imports of
+    scripts/chain_all.py only order the build). This formalises Theorem 1
+    of DICTO's Part V paper (draft, 24 December 2026) for those thirty
+    symbols (twenty-eight theorems: 9-X-2 and 9-XII-0 are the members L =
+    0 of the statements for 9-X and 9-XII), and its Section 5 table facts.
   authors:
     - "DICTO"
   license: "Apache-2.0"
@@ -30,26 +33,31 @@ classification:
   msc2020: ["52C22", "52B10"]
 
 sources:
-  - title: "Goldberg's Space-Fillers Revisited: Knowns and Unknowns. Part V: The Enneahedra (draft, 23 December 2026; Theorem 1, Section 5)"
+  - title: "Goldberg's Space-Fillers Revisited: Knowns and Unknowns. Part V: The Enneahedra (draft, 24 December 2026; Theorem 1, Section 5)"
     authors:
       - "DICTO"
     type: "paper"
     location: "draft, not yet published"
     relationship: "formalizes"
     note: >-
-      Theorem 1 for twenty-five of the thirty rebuilt symbols, and the table
-      facts of Section 5, as stated in the theorems below. Not formalised:
-      9-XIII to 9-XVI (the parents 13-I and 13-I-0 not rebuilt); 9-XXIII to
-      9-XXIX (Koch's Dirichlet regions, no coordinates); 9-XVII, 9-XVIII and
-      9-XXX (rebuilt and shown to fill space in exact computation, Section
-      4.9 of the paper; their pieces need motions by 120-degree turns, and
-      the library's tiling certificate takes rational orthogonal motions
-      only); the other members of the one-member families; the edge counts
-      and face-vertex formulas of the rebuilt solids (exact Python checks,
-      not Lean); Brueckner's numbers themselves; whether Goldberg's list is
-      complete (open); the identification of each rebuilt solid with
-      Goldberg's drawing (Table 1 and Section 4 of the paper give the
-      reading).
+      Theorem 1 for the thirty rebuilt symbols (twenty-eight theorems), and
+      the table facts of Section 5, as stated in the theorems below. Not
+      formalised: 9-XIII to 9-XVI (their parents 13-I and 13-I-0 are fixed
+      only by Goldberg's two top views; a rebuild by layers of prisms over
+      the plane-filling pentagon gives his 14-VIII but not the faces he
+      lists for 13-I, Section 6 of the paper); 9-XXIII to 9-XXIX (Koch's
+      Dirichlet regions: Goldberg prints no coordinates, and Koch's
+      dissertation is not available to us); the other members of the
+      one-member families, among them 9-XVII and 9-XVIII with parts of
+      different heights; the edge counts and face-vertex formulas of the
+      rebuilt solids (exact Python checks, not Lean); that the hulls given
+      for 9-XVII, 9-XVIII, 9-XXI, 9-XXI-1 and behind 9-XXII, 9-XXII-1 and
+      9-XXX are the unions of the pieces of Parts III and IV named in their
+      descriptions, and that the hulls cell13z and trap12V0 are 13-III-0 and
+      12-V-0 (exact Python checks, not Lean); Brueckner's numbers
+      themselves; whether Goldberg's list is complete (open); the
+      identification of each rebuilt solid with Goldberg's drawing (Table 1
+      and Section 4 of the paper give the reading).
     license: "CC-BY-SA-4.0"
     author_endorsement: "participated"
   - title: "On the space-filling enneahedra"
@@ -79,12 +87,19 @@ sources:
 related_formalizations:
   - id: "PALOMAR-2026-12-06-000062"
     relationship: "other"
-    note: "DICTO's Part I entry (goldberg-revisited-lean): its definitions are carried in the same definitions block."
+    note: "DICTO's Part I entry (goldberg-revisited-lean): its definitions are carried in the same definitions block; new here: namespace GoldbergRevisited.Enneahedra."
+  - id: "PALOMAR-2026-12-12-000015"
+    relationship: "other"
+    note: "DICTO's Part II entry: its definitions and library are carried; no enneahedron is stated there."
+  - id: "PALOMAR-2026-12-19-000331"
+    relationship: "other"
+    note: "DICTO's Part III entry: the capped prisms (9-I arms) and the pinwheel pieces are its solids; new here: the twenty-eight FillsSpace statements for the enneahedra and the six table statements."
 
 status:
   scope: >-
-    Formalised: FillsSpace for twenty-five rebuilt symbols of Goldberg's
-    1982 table, as stated (goldberg9I1_fillsSpace, goldberg9I2_fillsSpace,
+    Formalised: FillsSpace for the thirty rebuilt symbols of Goldberg's
+    1982 table, as stated in twenty-eight theorems
+    (goldberg9I1_fillsSpace, goldberg9I2_fillsSpace,
     goldberg9I3_fillsSpace, goldberg9II_fillsSpace,
     goldberg9II0_fillsSpace, goldberg9III_fillsSpace,
     goldberg9IV_fillsSpace, goldberg9V_fillsSpace, goldberg9VI_fillsSpace,
@@ -93,22 +108,29 @@ status:
     goldberg9X_fillsSpace, goldberg9X1_fillsSpace,
     goldberg9XI0_fillsSpace, goldberg9XI1_fillsSpace,
     goldberg9XI2_fillsSpace, goldberg9XII_fillsSpace,
+    goldberg9XVII_fillsSpace, goldberg9XVIII_fillsSpace,
     goldberg9XIX_fillsSpace, goldberg9XX_fillsSpace,
     goldberg9XXI_fillsSpace, goldberg9XXI1_fillsSpace,
-    goldberg9XXII_fillsSpace, goldberg9XXII1_fillsSpace), and the table
-    facts (p5Table_length, p5Table_rows, p5Table_bruckner,
-    p5Table_formulas, p5Table_formulas_ne_thirty, p5_control_edges). Not
-    formalised: 9-XIII to 9-XVI (the parents 13-I and 13-I-0 not rebuilt);
-    9-XXIII to 9-XXIX (Koch's Dirichlet regions, no coordinates); 9-XVII,
-    9-XVIII and 9-XXX (rebuilt and shown to fill space in exact
-    computation, Section 4.9 of the paper; their pieces need motions by
-    120-degree turns, and the library's tiling certificate takes rational
-    orthogonal motions only); the other members of the one-member
-    families; the edge counts and face-vertex formulas of the rebuilt
-    solids (exact Python checks, not Lean); Brueckner's numbers
-    themselves; whether Goldberg's list is complete (open); the
-    identification of each rebuilt solid with Goldberg's drawing (Table 1
-    and Section 4 of the paper give the reading).
+    goldberg9XXII_fillsSpace, goldberg9XXII1_fillsSpace,
+    goldberg9XXX_fillsSpace), and the table facts (p5Table_length,
+    p5Table_rows, p5Table_bruckner, p5Table_formulas,
+    p5Table_formulas_ne_thirty, p5_control_edges). Not formalised: 9-XIII
+    to 9-XVI (their parents 13-I and 13-I-0 are fixed only by Goldberg's
+    two top views; a rebuild by layers of prisms over the plane-filling
+    pentagon gives his 14-VIII but not the faces he lists for 13-I,
+    Section 6 of the paper); 9-XXIII to 9-XXIX (Koch's Dirichlet regions:
+    Goldberg prints no coordinates, and Koch's dissertation is not
+    available to us); the other members of the one-member families, among
+    them 9-XVII and 9-XVIII with parts of different heights; the edge
+    counts and face-vertex formulas of the rebuilt solids (exact Python
+    checks, not Lean); that the hulls given for 9-XVII, 9-XVIII, 9-XXI,
+    9-XXI-1 and behind 9-XXII, 9-XXII-1 and 9-XXX are the unions of the
+    pieces of Parts III and IV named in their descriptions, and that the
+    hulls cell13z and trap12V0 are 13-III-0 and 12-V-0 (exact Python
+    checks, not Lean); Brueckner's numbers themselves; whether Goldberg's
+    list is complete (open); the identification of each rebuilt solid with
+    Goldberg's drawing (Table 1 and Section 4 of the paper give the
+    reading).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -124,7 +146,7 @@ automation:
         workstation; tiling certificates generated by Python scripts from the
         exact study data and checked in Lean; plain Mathlib tactics otherwise.
       cost:
-        wall_time: "23 December 2026"
+        wall_time: "23 and 24 December 2026"
         spend_usd: "subscription-based"
         hardware: "local Linux workstation"
       prompting_notes: >-
@@ -145,12 +167,20 @@ fidelity:
     parameter values can give similar pieces. (2) One-member symbols cover
     only the member stated. (3) 9-IX and 9-IX-0 are given in the
     triangular frame (u, v, z) -> (u + v/2, sqrt 3/2 v, z); 9-XII through
-    the linear map (x, y) -> (p(x - y), q(x + y)). (4) FillsSpace allows
-    any isometries, reflections included. (5) Some theorems hold on a
-    larger set than the enneahedral members (every L >= 0, every lam > 0);
-    the extra members are other convex solids or the -0 members. (6) The
-    table data p5Table is a transcription of the printed rows (edges, face
-    counts, vertex counts, Brueckner flag), not a computation from solids.
+    the linear map (x, y) -> (p(x - y), q(x + y)); 9-XVII, 9-XVIII and the
+    union behind 9-XXX, pieces of the equilateral triangular prism, as the
+    member of height sqrt 6/2 (circumradius 1) scaled by sqrt 2 and placed
+    with the prism axis along (1, 1, 1), where the corners are rational (a
+    similar copy fills space exactly when the piece does). (4) FillsSpace
+    allows any isometries, reflections included. (5) The family theorems
+    hold for every parameter value in their hypotheses (every lam > 0;
+    every w, b, c, L > 0 and dx; every a, b, u, w > 0 and L >= 0; every u
+    > 0, L >= 0, p, q != 0); that the set then has nine faces is checked
+    in the paper at stated members only, and for some values it has not
+    (the plane of 9-III misses the bases when L >= 3(b + c)); the extra
+    members are other convex solids or the -0 members. (6) The table data
+    p5Table is a transcription of the printed rows (edges, face counts,
+    vertex counts, Brueckner flag), not a computation from solids.
 
 review:
   status: "self-assessed"
@@ -167,7 +197,7 @@ alignment:
       lean: "GoldbergRevisited.Enneahedra.goldberg9I1_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "9-I-1: the arm of the deformed seven-cube star (Part III's capped prism, box height 2), as rebuilt, one member."
+      note: "9-I-1: the arm of the seven-cube star cluster (Part III's capped prism, box height 2), as rebuilt, one member."
     - source: "Part V Theorem 1, 9-I-2"
       lean: "GoldbergRevisited.Enneahedra.goldberg9I2_fillsSpace"
       module: "Challenge"
@@ -182,7 +212,7 @@ alignment:
       lean: "GoldbergRevisited.Enneahedra.goldberg9II_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "9-II: the half z <= 0 of the pencil cube stretched by every lam > 0 along (1, 1, 1)."
+      note: "9-II: the half z >= 0 of the pencil cube stretched by every lam > 0 along (1, 1, 1)."
     - source: "Part V Theorem 1, 9-II-0"
       lean: "GoldbergRevisited.Enneahedra.goldberg9II0_fillsSpace"
       module: "Challenge"
@@ -192,7 +222,7 @@ alignment:
       lean: "GoldbergRevisited.Enneahedra.goldberg9III_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "9-III: the half of every right or inclined symmetric hexagonal prism (w, b, c, L > 0, every shear dx) by a central plane cutting both bases."
+      note: "9-III: the half of every right or inclined symmetric hexagonal prism (w, b, c, L > 0, every shear dx) by the plane 3y - 2z = -L through its centre (it cuts both bases when L < 3(b + c))."
     - source: "Part V Theorem 1, 9-IV"
       lean: "GoldbergRevisited.Enneahedra.goldberg9IV_fillsSpace"
       module: "Challenge"
@@ -232,7 +262,7 @@ alignment:
       lean: "GoldbergRevisited.Enneahedra.goldberg9X_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "9-X and 9-X-2: the half z <= 0 of the rectangular cell 12-II, every a, b, u, w > 0, L >= 0 (L = 0: 9-X-2)."
+      note: "9-X and 9-X-2: the half z >= 0 of the rectangular cell 12-II, every a, b, u, w > 0, L >= 0 (L = 0: 9-X-2)."
     - source: "Part V Theorem 1, 9-X-1"
       lean: "GoldbergRevisited.Enneahedra.goldberg9X1_fillsSpace"
       module: "Challenge"
@@ -258,6 +288,16 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "9-XII and 9-XII-0: the half y <= 0 of the rhombic cell 12-III, every u > 0, L >= 0, p, q != 0 (L = 0: 9-XII-0)."
+    - source: "Part V Theorem 1, 9-XVII"
+      lean: "GoldbergRevisited.Enneahedra.goldberg9XVII_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "9-XVII: 8-XXVII (Part III's 7-XXIX with f = 1/4 cut by the regular hexagonal prism of inradius 1/2) joined with its mirror image in its base, equal heights; the member of height sqrt 6/2 (circumradius 1), given scaled by sqrt 2 with the prism axis along (1, 1, 1), as rebuilt, one member."
+    - source: "Part V Theorem 1, 9-XVIII"
+      lean: "GoldbergRevisited.Enneahedra.goldberg9XVIII_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "9-XVIII: 8-XXVII-0 (8-XXVII with f = 1/4 without its bottom prism) joined with its mirror image in its base, equal heights; the same position and scale, as rebuilt, one member."
     - source: "Part V Theorem 1, 9-XIX"
       lean: "GoldbergRevisited.Enneahedra.goldberg9XIX_fillsSpace"
       module: "Challenge"
@@ -288,6 +328,11 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "9-XXII-1: the half of the eleven-faced union of four 7-XXVII-1 by the plane x/2 - 3z = 5, as rebuilt, one member."
+    - source: "Part V Theorem 1, 9-XXX"
+      lean: "GoldbergRevisited.Enneahedra.goldberg9XXX_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "9-XXX: the half of the twelve-faced union of four 7-XXIX (f = 1/4, two of each hand) by the plane -x - 4y + 2z = 6 through its 2-fold axis; the member of height sqrt 6/2, given scaled by sqrt 2 with the prism axis along (1, 1, 1), as rebuilt, one member."
     - source: "Part V Section 5, Section 5"
       lean: "GoldbergRevisited.Enneahedra.p5Table_length"
       module: "Challenge"
@@ -302,7 +347,7 @@ alignment:
       lean: "GoldbergRevisited.Enneahedra.p5Table_bruckner"
       module: "Challenge"
       status: "proved"
-      note: "Section 5: the five rows with a Brueckner number are simple with fourteen vertices."
+      note: "Section 5: every row with a Brueckner number (five in the data) is simple with fourteen vertices."
     - source: "Part V Section 5, Section 5, disagreement 2"
       lean: "GoldbergRevisited.Enneahedra.p5Table_formulas"
       module: "Challenge"

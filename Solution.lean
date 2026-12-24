@@ -90,6 +90,12 @@ theorem goldberg9XII_fillsSpace {u L p q : ℝ} (hu : 0 < u) (hL : 0 ≤ L) (hp 
   rw [_root_.GoldbergRevisited.goldberg9XII, _root_.GoldbergRevisited.rhomb12, p5E_image] at h
   exact h
 
+theorem goldberg9XVII_fillsSpace : FillsSpace goldberg9XVII := by
+  exact _root_.GoldbergRevisited.goldberg9XVII_fillsSpace
+
+theorem goldberg9XVIII_fillsSpace : FillsSpace goldberg9XVIII := by
+  exact _root_.GoldbergRevisited.goldberg9XVIII_fillsSpace
+
 theorem goldberg9XIX_fillsSpace : FillsSpace goldberg9XIX := by
   exact _root_.GoldbergRevisited.goldberg9XIX_fillsSpace
 
@@ -107,6 +113,9 @@ theorem goldberg9XXII_fillsSpace : FillsSpace goldberg9XXII := by
 
 theorem goldberg9XXII1_fillsSpace : FillsSpace goldberg9XXII1 := by
   exact _root_.GoldbergRevisited.goldberg9XXII1_fillsSpace
+
+theorem goldberg9XXX_fillsSpace : FillsSpace goldberg9XXX := by
+  exact _root_.GoldbergRevisited.goldberg9XXX_fillsSpace
 
 theorem p5Table_length : p5Table.length = 41 := by
   decide +kernel

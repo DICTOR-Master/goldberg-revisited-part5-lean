@@ -12,7 +12,7 @@ lib = 'GoldbergRevisited'; TAG = '-- lane import (scripts/chain_all.py)'
 HEAVY = ['P4Gable', 'P4HexPrisms', 'P4Join21i', 'P4Join21', 'P4Trap12V', 'P5Trap12z', 'P4Tod', 'P4Cell13',
          'Hepta7XXIX', 'Hepta7XXVIII', 'P5Cell13z', 'P4Cell16', 'P4Cell12Asym', 'P4TruncOct', 'Statement', 'P4Bee',
          'Hepta7XXVII', 'P4Cell16Twelfths', 'Hepta7XXII', 'P4Fused', 'Hepta7XXXIV', 'Hepta7XXXII', 'Penta5V', 'P4Pencil',
-         'P5Join']
+         'P5Join', 'P5Tri17', 'P5Tri18', 'P5Tri30']
 mods = sorted(f[:-5] for f in os.listdir(lib) if f.endswith('.lean'))
 src = {}
 for m in mods:

@@ -2,7 +2,7 @@
 sorry), GoldbergRevisited/Statement5.lean (the Enneahedra definitions, copied word for word from Challenge.lean), Solution.lean
 (proofs from the library) and comparator.json. The definitions block of Challenge.lean is the Part I-IV block of the Part IV entry
 (verbatim: Statement.lean and Statement4.lean), then namespace Enneahedra. Corner lists and cones are copied verbatim from the library
-modules that define them (P5VIII, P5IX, P5Cell13z, P5Trap12z, P5XIX, P5Join); the table rows from the study's table_check.py.
+modules that define them (P5VIII, P5IX, P5Cell13z, P5Trap12z, P5XIX, P5Join, P5Tri17, P5Tri18, P5Tri30); the table rows from the study's table_check.py.
 Usage (in the entry directory): python3 make_entry5.py <path of table_check.py>. With Claude (Anthropic)."""
 import re, os, sys, json
 LIB = 'GoldbergRevisited'
@@ -40,8 +40,10 @@ his other papers (namespace `GoldbergRevisited.Enneahedra` below; the parents of
 `GoldbergRevisited.Octahedra`). Families are stated for every member where the proof covers every member (9-II and 9-II-0
 for every stretch along `(1,1,1)`, 9-III, 9-X, 9-X-1, 9-XII); one member elsewhere. The parents 13-III and 13-III-0 and their
 thirds are given in the triangular frame `hexMap : (u, v, z) ↦ (u + v/2, √3/2 · v, z)`. The table facts are statements about
-Goldberg's printed rows, given as data (`p5Table`). The definitions block begins with the Part I to Part IV definitions,
-unchanged, because the statements use `Space`, `FillsSpace` and the parents from them.
+Goldberg's printed rows, given as data (`p5Table`). 9-XVII, 9-XVIII and the union behind 9-XXX are pieces of the equilateral
+triangular prism; they are given as the member of height `√6/2` (circumradius 1), scaled by `√2` and placed with the axis of the
+prism along `(1,1,1)`, where all corners are rational. The definitions block begins with the definitions of the Part I to Part IV
+entries that the statements use, word for word, because the statements use `Space`, `FillsSpace` and the parents from them.
 -/
 
 '''
@@ -146,6 +148,14 @@ its axis and two opposite corners of the rhombus -/
 def goldberg9XII (u L p q : ℝ) : Set Space :=
   planarMap p q '' Octahedra.cell12 1 1 u u L ∩ {H('0, 1, 0')}
 
+/-- **9-XVII: two 8-XXVII fused at their bases** (one member, equal heights: Part III's 7-XXIX with `f = 1/4` cut by the regular
+hexagonal prism, joined with its mirror image in its base; height `√6/2`, scaled by `√2`, prism axis along `(1,1,1)`) -/
+def goldberg9XVII : Set Space := convexHull ℝ {hull_lit('goldberg9XVII', 'P5Tri17.lean')}
+
+/-- **9-XVIII: two 8-XXVII-0 fused at their bases** (one member, equal heights: 8-XXVII without its bottom prism, joined with its
+mirror image in its base; scaled by `√2`, prism axis along `(1,1,1)`) -/
+def goldberg9XVIII : Set Space := convexHull ℝ {hull_lit('goldberg9XVIII', 'P5Tri18.lean')}
+
 /-- the 120-degree wedge about `(1,1,1)` between the half-planes towards `(1,0,-1)` and `(0,-1,1)` -/
 def p19cone : Set Space :=
   {lit('p19cone', 'P5XIX.lean')}
@@ -178,6 +188,15 @@ def union9XXII1 : Set Space := convexHull ℝ {hull_lit('p5union1', 'P5Join.lean
 /-- **9-XXII-1: half of the eleven-faced union of four 7-XXVII-1** by the plane `x/2 - 3z = 5` through its 2-fold axis -/
 def goldberg9XXII1 : Set Space :=
   union9XXII1 ∩ {{z | inner ℝ (!₂[1/2, 0, -3] : Space) z ≤ 5}}
+
+/-- the union of four sixths `pin3 (1/4) 0` of the equilateral triangular prism (7-XXIX, two of each hand: the sixth, its mirror
+image in a side, the mirror images of both in the base plane; twelve faces, 66-92; height `√6/2`, scaled by `√2`, prism axis along
+`(1,1,1)`) -/
+def union9XXX : Set Space := convexHull ℝ {hull_lit('union9XXX', 'P5Tri30.lean')}
+
+/-- **9-XXX: half of the twelve-faced union of four 7-XXIX** by the plane `-x - 4y + 2z = 6` through its 2-fold axis -/
+def goldberg9XXX : Set Space :=
+  union9XXX ∩ {{z | inner ℝ (!₂[-1, -4, 2] : Space) z ≤ 6}}
 
 /-- `Σ (k + 3) c_k`: the number of sides (or of edge ends) from counts listed triangles (degree 3) first -/
 def p5wsum (l : List ℕ) : ℕ := ((List.range l.length).zip l).foldr (fun p s => (p.1 + 3) * p.2 + s) 0
@@ -218,12 +237,15 @@ THMS = [
  ('goldberg9XII_fillsSpace', ' {u L p q : ℝ} (hu : 0 < u) (hL : 0 ≤ L) (hp : p ≠ 0) (hq : q ≠ 0)', 'FillsSpace (goldberg9XII u L p q)',
   'have hpq : p * q - (-p) * q ≠ 0 := by\n    rw [show p * q - (-p) * q = 2 * (p * q) by ring]; exact mul_ne_zero two_ne_zero (mul_ne_zero hp hq)\n'
   '  have h := _root_.GoldbergRevisited.goldberg9XII_fillsSpace hu hL hpq\n  rw [_root_.GoldbergRevisited.goldberg9XII, _root_.GoldbergRevisited.rhomb12, p5E_image] at h\n  exact h'),
+ ('goldberg9XVII_fillsSpace', '', 'FillsSpace goldberg9XVII', 'exact _root_.GoldbergRevisited.goldberg9XVII_fillsSpace'),
+ ('goldberg9XVIII_fillsSpace', '', 'FillsSpace goldberg9XVIII', 'exact _root_.GoldbergRevisited.goldberg9XVIII_fillsSpace'),
  ('goldberg9XIX_fillsSpace', '', 'FillsSpace goldberg9XIX', 'exact _root_.GoldbergRevisited.goldberg9XIX_fillsSpace'),
  ('goldberg9XX_fillsSpace', '', 'FillsSpace goldberg9XX', 'exact _root_.GoldbergRevisited.goldberg9XX_fillsSpace'),
  ('goldberg9XXI_fillsSpace', '', 'FillsSpace goldberg9XXI', 'exact _root_.GoldbergRevisited.goldberg9XXI_fillsSpace'),
  ('goldberg9XXI1_fillsSpace', '', 'FillsSpace goldberg9XXI1', 'exact _root_.GoldbergRevisited.goldberg9XXI1_fillsSpace'),
  ('goldberg9XXII_fillsSpace', '', 'FillsSpace goldberg9XXII', 'exact _root_.GoldbergRevisited.goldberg9XXII_fillsSpace'),
  ('goldberg9XXII1_fillsSpace', '', 'FillsSpace goldberg9XXII1', 'exact _root_.GoldbergRevisited.goldberg9XXII1_fillsSpace'),
+ ('goldberg9XXX_fillsSpace', '', 'FillsSpace goldberg9XXX', 'exact _root_.GoldbergRevisited.goldberg9XXX_fillsSpace'),
  ('p5Table_length', '', 'p5Table.length = 41', 'decide +kernel'),
  ('p5Table_rows', '', '∀ r ∈ p5Table, r.2.1.sum = 9 ∧ p5wsum r.2.1 = 2 * r.1 ∧ r.2.2.1.sum + 7 = r.1 ∧ p5wsum r.2.2.1 = 2 * r.1', 'decide +kernel'),
  ('p5Table_bruckner', '', '∀ r ∈ p5Table, r.2.2.2 = true → r.2.2.1 = [14]', 'decide +kernel'),
