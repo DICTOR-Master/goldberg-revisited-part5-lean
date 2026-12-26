@@ -3,7 +3,7 @@ module
 public import GoldbergRevisited.P4Cell13Third
 public import GoldbergRevisited.P5Cell13z
 public import GoldbergRevisited.Hepta7XXII
-public import GoldbergRevisited.Statement4  -- lane import (scripts/chain_all.py)
+public import GoldbergRevisited.P4Entry  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

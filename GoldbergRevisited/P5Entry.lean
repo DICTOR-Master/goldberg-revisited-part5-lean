@@ -17,6 +17,8 @@ public import GoldbergRevisited.P5K25g
 public import GoldbergRevisited.P5K26b
 public import GoldbergRevisited.P5K27j
 public import GoldbergRevisited.P5KAf
+public import GoldbergRevisited.P5C13b
+public import GoldbergRevisited.P5C130b
 public import GoldbergRevisited.P5Stretch  -- lane import (scripts/chain_all.py)
 
 @[expose] public section

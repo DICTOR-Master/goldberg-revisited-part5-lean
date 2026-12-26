@@ -950,6 +950,26 @@ def goldberg9XXVIII : Set Space := goldberg9XXIII ∩ {z | inner ℝ (!₂[0, 1,
 /-- **9-XXIX**: the half of 9-XXIV by the plane `2x + y + 2z = 5/4` through its 2-fold axis -/
 def goldberg9XXIX : Set Space := goldberg9XXIV ∩ {z | inner ℝ (!₂[2, 1, 2] : Space) z ≤ (5/4)}
 
+/-- **13-I** (Goldberg 1979, Fig. 6), rebuilt from interlocking layers: the Dirichlet region of `(1/6, 1/3, 0)` in the orbit of the p4g points
+`(a, 1/2 - a)`, `(a - 1/2, a)`, `(-a, a - 1/2)`, `(1/2 - a, -a)` (`a = 1/6`), the second and fourth raised by one layer of height `h`,
+`h^2 = 1/20`; in the coordinates `(x, y, z/h)` (rational corners; the same numbers of faces, edges and corners) -/
+def goldberg13I : Set Space := convexHull ℝ {!₂[(-13/80), (27/80), 0], !₂[(-7/80), (33/80), (-1)], !₂[(-7/80), (33/80), 1], !₂[(-3/50), (3/100), 0], !₂[0, 0, (-1/2)], !₂[0, 0, (1/2)], !₂[(3/100), (3/50), (-1)], !₂[(3/100), (3/50), 1], !₂[(3/50), (-3/100), 0], !₂[(7/80), (47/80), (-1)], !₂[(7/80), (47/80), 1], !₂[(13/80), (53/80), 0], !₂[(27/80), (13/80), (-1)], !₂[(27/80), (13/80), 1], !₂[(33/80), (7/80), 0], !₂[(11/25), (47/100), (-1)], !₂[(11/25), (47/100), 1], !₂[(47/100), (14/25), 0], !₂[(1/2), (1/2), (-1/2)], !₂[(1/2), (1/2), (1/2)], !₂[(53/100), (11/25), 0]}
+
+/-- **13-I-0** (Goldberg 1979, Fig. 7), rebuilt in the same way with `a = 1/8`, `h^2 = 1/4`; coordinates `(x, y, z/h)` -/
+def goldberg13I0 : Set Space := convexHull ℝ {!₂[(-1/3), (1/6), 0], !₂[(-3/10), (1/10), 0], !₂[0, 0, (-1/2)], !₂[0, 0, (1/2)], !₂[0, (1/2), (-1)], !₂[0, (1/2), 1], !₂[(1/10), (3/10), (-1)], !₂[(1/10), (3/10), 1], !₂[(1/6), (1/3), (-1)], !₂[(1/6), (1/3), 1], !₂[(1/5), (2/5), (-1)], !₂[(1/5), (2/5), 1], !₂[(3/10), (-1/10), 0], !₂[(1/3), (5/6), 0], !₂[(2/5), (4/5), 0], !₂[(1/2), 0, 0], !₂[(1/2), (1/2), (-1/2)], !₂[(1/2), (1/2), (1/2)], !₂[(3/5), (1/5), 0]}
+
+/-- **9-XIII**: the half of 13-I-0 by the horizontal mirror `z = 0` -/
+def goldberg9XIII : Set Space := goldberg13I0 ∩ {z | inner ℝ (!₂[0, 0, 1] : Space) z ≤ 0}
+
+/-- **9-XIV**: the half of 13-I-0 by the vertical mirror `x + y = 1/2` -/
+def goldberg9XIV : Set Space := goldberg13I0 ∩ {z | inner ℝ (!₂[1, 1, 0] : Space) z ≤ (1/2)}
+
+/-- **9-XV**: the half of 13-I by the horizontal mirror `z = 0` -/
+def goldberg9XV : Set Space := goldberg13I ∩ {z | inner ℝ (!₂[0, 0, 1] : Space) z ≤ 0}
+
+/-- **9-XVI**: the half of 13-I by the vertical mirror `x + y = 1/2` -/
+def goldberg9XVI : Set Space := goldberg13I ∩ {z | inner ℝ (!₂[1, 1, 0] : Space) z ≤ (1/2)}
+
 /-- not in Goldberg's table (11124-2(10), 19 edges): the half of 9-XXIII by the plane `-2y + z = 1/4` through its 2-fold axis -/
 def ennea11124_2_10 : Set Space := goldberg9XXIII ∩ {z | inner ℝ (!₂[0, (-2), 1] : Space) z ≤ (1/4)}
 /-- not in Goldberg's table (10053-119, 18 edges): the half of 9-XXIV by the plane `x - y + z = 1/4` through its 2-fold axis -/

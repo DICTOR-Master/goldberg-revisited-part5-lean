@@ -1,7 +1,7 @@
 module
 
 public import GoldbergRevisited.P4Frame
-public import GoldbergRevisited.P4TruncOct  -- lane import (scripts/chain_all.py)
+public import GoldbergRevisited.P5C13b  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

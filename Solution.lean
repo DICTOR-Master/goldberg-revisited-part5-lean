@@ -90,6 +90,24 @@ theorem goldberg9XII_fillsSpace {u L p q : ℝ} (hu : 0 < u) (hL : 0 ≤ L) (hp 
   rw [_root_.GoldbergRevisited.goldberg9XII, _root_.GoldbergRevisited.rhomb12, p5E_image] at h
   exact h
 
+theorem goldberg13I_fillsSpace : FillsSpace goldberg13I := by
+  exact _root_.GoldbergRevisited.goldberg13I_fillsSpace
+
+theorem goldberg13I0_fillsSpace : FillsSpace goldberg13I0 := by
+  exact _root_.GoldbergRevisited.goldberg13I0_fillsSpace
+
+theorem goldberg9XIII_fillsSpace : FillsSpace goldberg9XIII := by
+  exact _root_.GoldbergRevisited.goldberg9XIII_fillsSpace
+
+theorem goldberg9XIV_fillsSpace : FillsSpace goldberg9XIV := by
+  exact _root_.GoldbergRevisited.goldberg9XIV_fillsSpace
+
+theorem goldberg9XV_fillsSpace : FillsSpace goldberg9XV := by
+  exact _root_.GoldbergRevisited.goldberg9XV_fillsSpace
+
+theorem goldberg9XVI_fillsSpace : FillsSpace goldberg9XVI := by
+  exact _root_.GoldbergRevisited.goldberg9XVI_fillsSpace
+
 theorem goldberg9XVII_fillsSpace {a : ℝ} (ha : 0 < a) : FillsSpace (Octahedra.stretch111 a '' goldberg9XVII) := by
   exact _root_.GoldbergRevisited.goldberg9XVII_stretch_fillsSpace ha
 
