@@ -885,149 +885,101 @@ namespace Enneahedra
 
 open Set
 
-theorem goldberg9I1_fillsSpace : FillsSpace goldberg9I1 := by
-  sorry
+theorem goldberg9I1_fillsSpace : FillsSpace goldberg9I1 := by sorry
 
-theorem goldberg9I2_fillsSpace : FillsSpace goldberg9I2 := by
-  sorry
+theorem goldberg9I2_fillsSpace : FillsSpace goldberg9I2 := by sorry
 
-theorem goldberg9I3_fillsSpace : FillsSpace goldberg9I3 := by
-  sorry
+theorem goldberg9I3_fillsSpace : FillsSpace goldberg9I3 := by sorry
 
-theorem goldberg9II_fillsSpace (lam : ℝ) (hl : 0 < lam) : FillsSpace (goldberg9II lam) := by
-  sorry
+theorem goldberg9II_fillsSpace (lam : ℝ) (hl : 0 < lam) : FillsSpace (goldberg9II lam) := by sorry
 
-theorem goldberg9II0_fillsSpace (lam : ℝ) (hl : 0 < lam) : FillsSpace (goldberg9II0 lam) := by
-  sorry
+theorem goldberg9II0_fillsSpace (lam : ℝ) (hl : 0 < lam) : FillsSpace (goldberg9II0 lam) := by sorry
 
-theorem goldberg9III_fillsSpace {w b c L dx : ℝ} (hw : 0 < w) (hb : 0 < b) (hc : 0 < c) (hL : 0 < L) : FillsSpace (goldberg9III w b c L dx) := by
-  sorry
+theorem goldberg9III_fillsSpace {w b c L dx : ℝ} (hw : 0 < w) (hb : 0 < b) (hc : 0 < c) (hL : 0 < L) : FillsSpace (goldberg9III w b c L dx) := by sorry
 
-theorem goldberg9IV_fillsSpace : FillsSpace goldberg9IV := by
-  sorry
+theorem goldberg9IV_fillsSpace : FillsSpace goldberg9IV := by sorry
 
-theorem goldberg9V_fillsSpace : FillsSpace goldberg9V := by
-  sorry
+theorem goldberg9V_fillsSpace : FillsSpace goldberg9V := by sorry
 
-theorem goldberg9VI_fillsSpace : FillsSpace goldberg9VI := by
-  sorry
+theorem goldberg9VI_fillsSpace : FillsSpace goldberg9VI := by sorry
 
-theorem goldberg9VII_fillsSpace : FillsSpace goldberg9VII := by
-  sorry
+theorem goldberg9VII_fillsSpace : FillsSpace goldberg9VII := by sorry
 
-theorem goldberg9VIII_fillsSpace : FillsSpace goldberg9VIII := by
-  sorry
+theorem goldberg9VIII_fillsSpace : FillsSpace goldberg9VIII := by sorry
 
-theorem goldberg9IX_fillsSpace : FillsSpace goldberg9IX := by
-  sorry
+theorem goldberg9IX_fillsSpace : FillsSpace goldberg9IX := by sorry
 
-theorem goldberg9IX0_fillsSpace : FillsSpace goldberg9IX0 := by
-  sorry
+theorem goldberg9IX0_fillsSpace : FillsSpace goldberg9IX0 := by sorry
 
-theorem goldberg9X_fillsSpace {a b u w L : ℝ} (ha : 0 < a) (hb : 0 < b) (hu : 0 < u) (hw : 0 < w) (hL : 0 ≤ L) : FillsSpace (goldberg9X a b u w L) := by
-  sorry
+theorem goldberg9X_fillsSpace {a b u w L : ℝ} (ha : 0 < a) (hb : 0 < b) (hu : 0 < u) (hw : 0 < w) (hL : 0 ≤ L) : FillsSpace (goldberg9X a b u w L) := by sorry
 
-theorem goldberg9X1_fillsSpace {a b u w L : ℝ} (ha : 0 < a) (hb : 0 < b) (hu : 0 < u) (hw : 0 < w) (hL : 0 ≤ L) : FillsSpace (goldberg9X1 a b u w L) := by
-  sorry
+theorem goldberg9X1_fillsSpace {a b u w L : ℝ} (ha : 0 < a) (hb : 0 < b) (hu : 0 < u) (hw : 0 < w) (hL : 0 ≤ L) : FillsSpace (goldberg9X1 a b u w L) := by sorry
 
-theorem goldberg9XI0_fillsSpace : FillsSpace goldberg9XI0 := by
-  sorry
+theorem goldberg9XI0_fillsSpace : FillsSpace goldberg9XI0 := by sorry
 
-theorem goldberg9XI1_fillsSpace : FillsSpace goldberg9XI1 := by
-  sorry
+theorem goldberg9XI1_fillsSpace : FillsSpace goldberg9XI1 := by sorry
 
-theorem goldberg9XI2_fillsSpace : FillsSpace goldberg9XI2 := by
-  sorry
+theorem goldberg9XI2_fillsSpace : FillsSpace goldberg9XI2 := by sorry
 
-theorem goldberg9XII_fillsSpace {u L p q : ℝ} (hu : 0 < u) (hL : 0 ≤ L) (hp : p ≠ 0) (hq : q ≠ 0) : FillsSpace (goldberg9XII u L p q) := by
-  sorry
+theorem goldberg9XII_fillsSpace {u L p q : ℝ} (hu : 0 < u) (hL : 0 ≤ L) (hp : p ≠ 0) (hq : q ≠ 0) : FillsSpace (goldberg9XII u L p q) := by sorry
 
-theorem goldberg13I_fillsSpace : FillsSpace goldberg13I := by
-  sorry
+theorem goldberg13I_fillsSpace : FillsSpace goldberg13I := by sorry
 
-theorem goldberg13I0_fillsSpace : FillsSpace goldberg13I0 := by
-  sorry
+theorem goldberg13I0_fillsSpace : FillsSpace goldberg13I0 := by sorry
 
-theorem goldberg9XIII_fillsSpace : FillsSpace goldberg9XIII := by
-  sorry
+theorem goldberg9XIII_fillsSpace : FillsSpace goldberg9XIII := by sorry
 
-theorem goldberg9XIV_fillsSpace : FillsSpace goldberg9XIV := by
-  sorry
+theorem goldberg9XIV_fillsSpace : FillsSpace goldberg9XIV := by sorry
 
-theorem goldberg9XV_fillsSpace : FillsSpace goldberg9XV := by
-  sorry
+theorem goldberg9XV_fillsSpace : FillsSpace goldberg9XV := by sorry
 
-theorem goldberg9XVI_fillsSpace : FillsSpace goldberg9XVI := by
-  sorry
+theorem goldberg9XVI_fillsSpace : FillsSpace goldberg9XVI := by sorry
 
-theorem goldberg9XVII_fillsSpace {a : ℝ} (ha : 0 < a) : FillsSpace (Octahedra.stretch111 a '' goldberg9XVII) := by
-  sorry
+theorem goldberg9XVII_fillsSpace {a : ℝ} (ha : 0 < a) : FillsSpace (Octahedra.stretch111 a '' goldberg9XVII) := by sorry
 
-theorem goldberg9XVIII_fillsSpace {a : ℝ} (ha : 0 < a) : FillsSpace (Octahedra.stretch111 a '' goldberg9XVIII) := by
-  sorry
+theorem goldberg9XVIII_fillsSpace {a : ℝ} (ha : 0 < a) : FillsSpace (Octahedra.stretch111 a '' goldberg9XVIII) := by sorry
 
-theorem goldberg9XIX_fillsSpace : FillsSpace goldberg9XIX := by
-  sorry
+theorem goldberg9XIX_fillsSpace : FillsSpace goldberg9XIX := by sorry
 
-theorem goldberg9XX_fillsSpace : FillsSpace goldberg9XX := by
-  sorry
+theorem goldberg9XX_fillsSpace : FillsSpace goldberg9XX := by sorry
 
-theorem goldberg9XXI_fillsSpace : FillsSpace goldberg9XXI := by
-  sorry
+theorem goldberg9XXI_fillsSpace : FillsSpace goldberg9XXI := by sorry
 
-theorem goldberg9XXI1_fillsSpace : FillsSpace goldberg9XXI1 := by
-  sorry
+theorem goldberg9XXI1_fillsSpace : FillsSpace goldberg9XXI1 := by sorry
 
-theorem goldberg9XXII_fillsSpace : FillsSpace goldberg9XXII := by
-  sorry
+theorem goldberg9XXII_fillsSpace : FillsSpace goldberg9XXII := by sorry
 
-theorem goldberg9XXII1_fillsSpace : FillsSpace goldberg9XXII1 := by
-  sorry
+theorem goldberg9XXII1_fillsSpace : FillsSpace goldberg9XXII1 := by sorry
 
-theorem goldberg9XXX_fillsSpace {a : ℝ} (ha : 0 < a) : FillsSpace (Octahedra.stretch111 a '' goldberg9XXX) := by
-  sorry
+theorem goldberg9XXX_fillsSpace {a : ℝ} (ha : 0 < a) : FillsSpace (Octahedra.stretch111 a '' goldberg9XXX) := by sorry
 
-theorem goldberg9XXIII_fillsSpace : FillsSpace goldberg9XXIII := by
-  sorry
+theorem goldberg9XXIII_fillsSpace : FillsSpace goldberg9XXIII := by sorry
 
-theorem goldberg9XXIV_fillsSpace : FillsSpace goldberg9XXIV := by
-  sorry
+theorem goldberg9XXIV_fillsSpace : FillsSpace goldberg9XXIV := by sorry
 
-theorem goldberg9XXV_fillsSpace : FillsSpace goldberg9XXV := by
-  sorry
+theorem goldberg9XXV_fillsSpace : FillsSpace goldberg9XXV := by sorry
 
-theorem goldberg9XXVI_fillsSpace : FillsSpace goldberg9XXVI := by
-  sorry
+theorem goldberg9XXVI_fillsSpace : FillsSpace goldberg9XXVI := by sorry
 
-theorem goldberg9XXVII_fillsSpace : FillsSpace goldberg9XXVII := by
-  sorry
+theorem goldberg9XXVII_fillsSpace : FillsSpace goldberg9XXVII := by sorry
 
-theorem goldberg9XXVIII_fillsSpace : FillsSpace goldberg9XXVIII := by
-  sorry
+theorem goldberg9XXVIII_fillsSpace : FillsSpace goldberg9XXVIII := by sorry
 
-theorem goldberg9XXIX_fillsSpace : FillsSpace goldberg9XXIX := by
-  sorry
+theorem goldberg9XXIX_fillsSpace : FillsSpace goldberg9XXIX := by sorry
 
-theorem further_fillsSpace : FillsSpace ennea11124_2_10 ∧ FillsSpace ennea10053_119 ∧ FillsSpace ennea153_127 := by
-  sorry
+theorem further_fillsSpace : FillsSpace ennea11124_2_10 ∧ FillsSpace ennea10053_119 ∧ FillsSpace ennea153_127 := by sorry
 
-theorem p5Table_length : p5Table.length = 41 := by
-  sorry
+theorem p5Table_length : p5Table.length = 41 := by sorry
 
-theorem p5Table_rows : ∀ r ∈ p5Table, r.2.1.sum = 9 ∧ p5wsum r.2.1 = 2 * r.1 ∧ r.2.2.1.sum + 7 = r.1 ∧ p5wsum r.2.2.1 = 2 * r.1 := by
-  sorry
+theorem p5Table_rows : ∀ r ∈ p5Table, r.2.1.sum = 9 ∧ p5wsum r.2.1 = 2 * r.1 ∧ r.2.2.1.sum + 7 = r.1 ∧ p5wsum r.2.2.1 = 2 * r.1 := by sorry
 
-theorem p5Table_bruckner : ∀ r ∈ p5Table, r.2.2.2 = true → r.2.2.1 = [14] := by
-  sorry
+theorem p5Table_bruckner : ∀ r ∈ p5Table, r.2.2.2 = true → r.2.2.1 = [14] := by sorry
 
-theorem p5Table_formulas : (p5Table.map fun r => (r.2.1, r.2.2.1)).dedup.length = 31 := by
-  sorry
+theorem p5Table_formulas : (p5Table.map fun r => (r.2.1, r.2.2.1)).dedup.length = 31 := by sorry
 
-theorem p5Table_formulas_ne_thirty : (p5Table.map fun r => (r.2.1, r.2.2.1)).dedup.length ≠ 30 := by
-  sorry
+theorem p5Table_formulas_ne_thirty : (p5Table.map fun r => (r.2.1, r.2.2.1)).dedup.length ≠ 30 := by sorry
 
-theorem p5_control_edges : p5wsum [0, 3, 6] ≠ 2 * 22 := by
-  sorry
+theorem p5_control_edges : p5wsum [0, 3, 6] ≠ 2 * 22 := by sorry
 
 end Enneahedra
 
