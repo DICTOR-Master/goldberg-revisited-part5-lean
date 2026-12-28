@@ -39,17 +39,20 @@ is countable; the copies `g i '' P` cover space; they have pairwise disjoint int
 convex space-filling enneahedra, 9-I to 9-XXX. Each piece is the convex hull of its corners, or the part of a parent solid
 cut off by planes or half-planes through its centre, rebuilt from Goldberg's constructions and from the parents he defines in
 his other papers (namespace `GoldbergRevisited.Enneahedra` below; the parents of Part IV are reused from the namespace
-`GoldbergRevisited.Octahedra`). Families are stated for every member where the proof covers every member (9-II and 9-II-0
-for every stretch along `(1,1,1)`, 9-III, 9-X, 9-X-1, 9-XII); one member elsewhere. The parents 13-III and 13-III-0 and their
+`GoldbergRevisited.Octahedra`). Stated for every parameter value in the hypotheses: 9-II and 9-II-0
+(every stretch along `(1,1,1)`), 9-III, 9-X, 9-X-1 and 9-XII (every prism or cell, with one cutting plane each), and 9-XVII,
+9-XVIII, 9-XXX as said below; one member elsewhere. The parents 13-III and 13-III-0 and their
 thirds are given in the triangular frame `hexMap : (u, v, z) ↦ (u + v/2, √3/2 · v, z)`. The table facts are statements about
 Goldberg's printed rows, given as data (`p5Table`). 9-XVII, 9-XVIII and the union behind 9-XXX are pieces of the equilateral
 triangular prism; they are given as the member of height `√6/2` (circumradius 1), scaled by `√2` and placed with the axis of the
 prism along `(1,1,1)`, where all corners are rational; the theorems are for the image of that member under every stretch
 `Octahedra.stretch111 a`, `a > 0`, along the axis, that is for every height of the prism. 9-XXIII to
-9-XXVII are E. Koch's Dirichlet regions (Dissertation, Marburg 1972), rebuilt as the Dirichlet region of one point of an orbit
-of a cubic space group, one member each. 9-XIII to 9-XVI are the halves of Goldberg's 13-I and 13-I-0 (1979), rebuilt from
-interlocking layers, one member each, given in the coordinates `(x, y, z/h)` where the corners are rational; `further_fillsSpace` is for three nine-faced solids that are not in Goldberg's table. The definitions block begins with the definitions of the Part I to Part IV
-entries that the statements use, word for word, because the statements use `Space`, `FillsSpace` and the parents from them.
+9-XXVII are convex hulls of the exact corners of the Dirichlet region of one point of an orbit of a cubic space group, one
+member each, matched to E. Koch's regions (Dissertation, Marburg 1972) by Goldberg's rows. Where a definition below says "the
+Dirichlet region", it is this hull; that the hull is the region, the match with Koch's numbers, the numbers of faces and edges,
+and that the rebuilt 13-I and 13-I-0 are Goldberg's, are not Lean statements. 9-XIII to 9-XVI are the halves of Goldberg's 13-I and 13-I-0 (1979), rebuilt from
+interlocking layers, one member each, given in the coordinates `(x, y, z/h)` where the corners are rational; `further_fillsSpace` is for three nine-faced solids that are not in Goldberg's table. The definitions block begins with the Parts I-II block and the namespace
+`Octahedra` of the Part IV entry, word for word, because the statements use `Space`, `FillsSpace` and the parents from them.
 -/
 
 '''
