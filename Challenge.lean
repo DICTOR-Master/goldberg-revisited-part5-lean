@@ -29,7 +29,7 @@ member each, matched to E. Koch's regions (Dissertation, Marburg 1972) by Goldbe
 Dirichlet region", it is this hull; that the hull is the region, the match with Koch's numbers, the numbers of faces and edges,
 and that the rebuilt 13-I and 13-I-0 are Goldberg's, are not Lean statements. 9-XIII to 9-XVI are the halves of Goldberg's 13-I and 13-I-0 (1979), rebuilt from
 interlocking layers, one member each, given in the coordinates `(x, y, z/h)` where the corners are rational; `further_fillsSpace` is for three nine-faced solids that are not in Goldberg's table. The definitions block begins with the Parts I-II block and the namespace
-`Octahedra` of the Part IV entry, word for word, because the statements use `Space`, `FillsSpace` and the parents from them.
+`Octahedra` of the Part IV entry, word for word except three corrected docstrings (`hexT`, `pent7II`, `goldberg8V`), because the statements use `Space`, `FillsSpace` and the parents from them.
 -/
 
 namespace GoldbergRevisited
@@ -418,7 +418,7 @@ def pin3H (f H : ℝ) : Set Space := convexHull ℝ {!₂[1 - 3 * f / 2, Real.sq
 
 def zslab (h : ℝ) : Set Space := {z | -h ≤ z 2 ∧ z 2 ≤ h}
 
-/-- the regular hexagonal prism of inradius `1/2` and height `2h` (corners on the x- and y-axes as in 8-XXVII-0) -/
+/-- the regular hexagonal prism of inradius `1/2` and height `2h` (two corners on the y-axis and the midpoints of two sides on the x-axis, as in 8-XXVII-0) -/
 def hexT (h : ℝ) : Set Space :=
   (fun z : Space => !₂[-(Real.sqrt 3 / 3) * z 1, Real.sqrt 3 / 3 * z 0, z 2]) ''
     ({z | 0 * z 0 + 1 * z 1 + 0 * z 2 ≤ Real.sqrt 3 / 2} ∩ {z | 0 * z 0 + -1 * z 1 + 0 * z 2 ≤ Real.sqrt 3 / 2} ∩
@@ -426,7 +426,7 @@ def hexT (h : ℝ) : Set Space :=
       {z | -Real.sqrt 3 * z 0 + 1 * z 1 + 0 * z 2 ≤ Real.sqrt 3} ∩ {z | Real.sqrt 3 * z 0 + -1 * z 1 + 0 * z 2 ≤ Real.sqrt 3} ∩
       {z | 0 * z 0 + 0 * z 1 + 1 * z 2 ≤ h} ∩ {z | 0 * z 0 + 0 * z 1 + -1 * z 2 ≤ h})
 
-/-- Part III's prism over the type-2 pentagon `(0, 3/8), (-1/4, 5/8), (-11/8, 1/2), (-1, -3/8), (-3/8, -1/2)` of height `H` -/
+/-- Part III's prism over the type-2 pentagon `(0, 3/8), (-1/4, 5/8), (-9/8, 1/2), (-1, -3/8), (-1/8, -1/2)` of height `H` -/
 def pent7II (H : ℝ) : Set Space :=
   convexHull ℝ ((fun p : ℝ × ℝ => !₂[p.1, p.2, 0]) '' {(0, 3 / 8), (-1 / 4, 5 / 8), (-1 / 4 - 1 / 2 * (2 + -1 / 4), 5 / 8 + 1 / 2 * (3 / 8 - 5 / 8)), (-1, -(3 / 8)), (-1 / 4 - 1 / 2 * (2 + -1 / 4) + 1, -(5 / 8 + 1 / 2 * (3 / 8 - 5 / 8)))} ∪
     (fun p : ℝ × ℝ => !₂[p.1, p.2, H]) '' {(0, 3 / 8), (-1 / 4, 5 / 8), (-1 / 4 - 1 / 2 * (2 + -1 / 4), 5 / 8 + 1 / 2 * (3 / 8 - 5 / 8)), (-1, -(3 / 8)), (-1 / 4 - 1 / 2 * (2 + -1 / 4) + 1, -(5 / 8 + 1 / 2 * (3 / 8 - 5 / 8)))})
@@ -490,7 +490,7 @@ def goldberg8IIIs (t r : ℝ) : Set Space :=
 def goldberg8IV (w b c L dx n₀ n₁ n₂ d : ℝ) : Set Space :=
   hexQ w b c L dx ∩ {z | inner ℝ (!₂[n₀, n₁, n₂] : Space) z ≤ d}
 
-/-- **8-V: the square bipyramid stretched along its 3-fold axis** -/
+/-- **8-V: the square bipyramid stretched along `(1,1,1)`** -/
 def goldberg8V (lam : ℝ) : Set Space :=
   stretch111 lam '' bipyramid
 

@@ -214,7 +214,7 @@ theorem goldberg9V_fillsSpace : FillsSpace goldberg9V := toQuarterZ_fillsSpace (
 
 /-! ## 9-VI: the nine-faced quarter of 16-I (Part IV) -/
 
-/-- **Goldberg's 9-VI**: the part of 16-I nearest one hexagon (Part IV's `cell16Quarter`) -/
+/-- **Goldberg's 9-VI**: the part of 16-I nearest one of its four corners of degree 3, `(2, 2, 2)` (Part IV's `cell16Quarter`) -/
 def goldberg9VI : Set Space := cell16Quarter
 
 theorem goldberg9VI_fillsSpace : FillsSpace goldberg9VI := cell16Quarter_fillsSpace

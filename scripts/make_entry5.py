@@ -21,6 +21,12 @@ old = subprocess.run(['git', 'show', 'b2d10a0:Challenge.lean'], capture_output=T
 i0 = old.index('namespace GoldbergRevisited'); i1 = old.index('-- END DEFINITIONS')
 defs4 = old[i0:i1].rstrip()
 assert defs4.endswith('end Octahedra')
+# docstring corrections of the 29 Dec 2026 geometry recheck (texts only, no definition term changed): the Part IV block as
+# carried here; the definitions themselves stay word for word
+for _old, _new in (('(corners on the x- and y-axes as in 8-XXVII-0)', '(two corners on the y-axis and the midpoints of two sides on the x-axis, as in 8-XXVII-0)'),
+                   ('`(0, 3/8), (-1/4, 5/8), (-11/8, 1/2), (-1, -3/8), (-3/8, -1/2)`', '`(0, 3/8), (-1/4, 5/8), (-9/8, 1/2), (-1, -3/8), (-1/8, -1/2)`'),
+                   ('**8-V: the square bipyramid stretched along its 3-fold axis**', '**8-V: the square bipyramid stretched along `(1,1,1)`**')):
+    assert defs4.count(_old) == 1, _old; defs4 = defs4.replace(_old, _new)
 HDR = '''module
 
 public import Mathlib
@@ -52,7 +58,7 @@ member each, matched to E. Koch's regions (Dissertation, Marburg 1972) by Goldbe
 Dirichlet region", it is this hull; that the hull is the region, the match with Koch's numbers, the numbers of faces and edges,
 and that the rebuilt 13-I and 13-I-0 are Goldberg's, are not Lean statements. 9-XIII to 9-XVI are the halves of Goldberg's 13-I and 13-I-0 (1979), rebuilt from
 interlocking layers, one member each, given in the coordinates `(x, y, z/h)` where the corners are rational; `further_fillsSpace` is for three nine-faced solids that are not in Goldberg's table. The definitions block begins with the Parts I-II block and the namespace
-`Octahedra` of the Part IV entry, word for word, because the statements use `Space`, `FillsSpace` and the parents from them.
+`Octahedra` of the Part IV entry, word for word except three corrected docstrings (`hexT`, `pent7II`, `goldberg8V`), because the statements use `Space`, `FillsSpace` and the parents from them.
 -/
 
 '''
@@ -103,7 +109,7 @@ def goldberg9VI : Set Space :=
 def goldberg9VII : Set Space :=
   Octahedra.tenOfDiamonds ∩ {H('1, -3, 0')}
 
-/-- the 120-degree wedge about `(1,1,1)` between the half-planes towards `(2,-1,-1)` and `(-1,2,-1)` -/
+/-- the 120-degree wedge about `(1,1,1)` between the half-planes towards `(2,-1,-1)` and `(-1,-1,2)` -/
 def p5w8cone : Set Space :=
   {lit('p5w8cone', 'P5VIII.lean')}
 

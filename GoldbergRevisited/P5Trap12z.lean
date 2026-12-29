@@ -13,7 +13,8 @@ M. Goldberg, "On the space-filling enneahedra", Geom. Dedicata 12 (1982), Sectio
 parts designated by 9-XI-0" (table: 16 edges, 54-54, 1/2 of 12-V-0).
 
 **The cell** `trap12VZ` (one member): Part IV's trapezoidal honeycomb cell 12-V (plan the isosceles trapezoid `(±3/2, 1), (±1/2, -1)`,
-four planes of equal slope `1/3` through the corners on top, the same turned over below) with no vertical faces (`T = B = 0`):
+four planes of equal slope through the corners on top, `z = (X - K)·(A - K)/3` at the corner `K` with `A = (0, 1/2)` the circumcentre of
+the plan (slope `√10/6`), the same turned over below) with no vertical faces (`T = B = 0`):
 12 quadrilaterals, 24 edges, (12)0-68 (exact, `gen_p5_zero.py` of the Part V study, running Part IV's `gen_12v.py`).
 
 * `trap12V_isTilingZ`: 4 motions (layer 1 = the cell and its mirror in `y = 1`; the next layer = layer 1 turned 90 degrees about the

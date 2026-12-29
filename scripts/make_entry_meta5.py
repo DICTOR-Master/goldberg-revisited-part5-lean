@@ -15,7 +15,7 @@ NOTE = {
  'goldberg9III_fillsSpace': "9-III: the half of every right or inclined symmetric hexagonal prism (w, b, c, L > 0, every shear dx) by the plane 3y - 2z = -L through its centre (it cuts both bases when L < 3(b + c)); one plane for each prism. The statement is the instance n = (0, 3, -2), d = -L of `goldberg8IV_fillsSpace` of DICTO's Part IV entry, which is for every central plane.",
  'goldberg9IV_fillsSpace': "9-IV: the quarter of the truncated octahedron by the planes y = z and y = -z, " + ONE + ".",
  'goldberg9V_fillsSpace': "9-V: the quarter of the truncated octahedron by the planes z = 0 and x = 3y, " + ONE + ".",
- 'goldberg9VI_fillsSpace': "9-VI: the quarter of 16-I nearest one hexagon, " + ONE + ".",
+ 'goldberg9VI_fillsSpace': "9-VI: the quarter of 16-I nearest one of its four corners of degree 3 (the corner (2, 2, 2)), " + ONE + ".",
  'goldberg9VII_fillsSpace': "9-VII: the half of the ten-of-diamonds by the plane x = 3y through its axis, " + ONE + ".",
  'goldberg9VIII_fillsSpace': "9-VIII: the third of 16-I by half-planes from its 3-fold axis, " + ONE + ".",
  'goldberg9IX_fillsSpace': "9-IX: the third of 13-III by half-planes from its 3-fold axis (triangular frame), " + ONE + ".",
@@ -85,7 +85,7 @@ def wrap_md(t):
         else: line = (line + ' ' + w).strip()
     out.append(line); return '\n'.join(out)
 SHARED = ("The definitions block opens with the Parts I-II block (the definitions of DICTO's Part I and Part II entries, word for word) "
-          "and the namespace Octahedra of DICTO's Part IV entry (its definitions as carried here, word for word; it gives the Part III "
+          "and the namespace Octahedra of DICTO's Part IV entry (its definitions as carried here, word for word, three docstrings corrected: hexT, pent7II, goldberg8V; it gives the Part III "
           "parents used here, the capped prisms, the pinwheel pieces, the truncated octahedron and the hexagonal prism, by corner lists, "
           "not in the wording of the Part III entry). The block also holds definitions of those entries that no statement here uses (the pentahedra and hexahedra of Parts I and II and most octahedra of Part IV); they are carried unchanged. The library modules of Parts I to IV that the proofs use are carried in "
           "GoldbergRevisited/ (the lane imports of scripts/chain_all.py only order the build). One statement is shared with the Part IV "
