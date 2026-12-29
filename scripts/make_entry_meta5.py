@@ -85,9 +85,9 @@ def wrap_md(t):
         else: line = (line + ' ' + w).strip()
     out.append(line); return '\n'.join(out)
 SHARED = ("The definitions block opens with the Parts I-II block (the definitions of DICTO's Part I and Part II entries, word for word) "
-          "and the namespace Octahedra of DICTO's Part IV entry (its definitions that the statements use, word for word; it gives the Part III "
+          "and the namespace Octahedra of DICTO's Part IV entry (its definitions as carried here, word for word; it gives the Part III "
           "parents used here, the capped prisms, the pinwheel pieces, the truncated octahedron and the hexagonal prism, by corner lists, "
-          "not in the wording of the Part III entry). The library modules of Parts I to IV that the proofs use are carried in "
+          "not in the wording of the Part III entry). The block also holds definitions of those entries that no statement here uses (the pentahedra and hexahedra of Parts I and II and most octahedra of Part IV); they are carried unchanged. The library modules of Parts I to IV that the proofs use are carried in "
           "GoldbergRevisited/ (the lane imports of scripts/chain_all.py only order the build). One statement is shared with the Part IV "
           "entry: goldberg9III_fillsSpace is the instance n = (0, 3, -2), d = -L of its goldberg8IV_fillsSpace (every central plane of the hexagonal prism). The proofs of "
           "goldberg9I1_fillsSpace, goldberg9I2_fillsSpace, goldberg9I3_fillsSpace and goldberg9VI_fillsSpace are library lemmas of Parts III and IV "
@@ -124,7 +124,7 @@ project:
   name: "Goldberg's space-filling enneahedra: the solid rebuilt for each of the forty-one symbols of his 1982 table fills space, and the table's arithmetic"
   description: >-
 {wrap("Michael Goldberg's table of the known convex space-filling enneahedra (1982) lists forty-one symbols, 9-I-1 to 9-XXX. "
-      "All forty-one are rebuilt exactly in DICTO's Part V paper (five of them, 9-XXIII to 9-XXVII, are Dirichlet regions rebuilt from the definition and matched to E. Koch's by Goldberg's rows; four, 9-XIII to 9-XVI, are halves of 13-I and 13-I-0, rebuilt from Goldberg's top views); for each of them the rebuilt solid is proved to fill Euclidean "
+      "All forty-one are rebuilt exactly in DICTO's Part V paper (five of them, 9-XXIII to 9-XXVII, are convex hulls of the exact corners of Dirichlet regions, matched to E. Koch's by Goldberg's rows; four, 9-XIII to 9-XVI, are halves of 13-I and 13-I-0, rebuilt from Goldberg's top views); for each of them the rebuilt solid is proved to fill Euclidean "
       "3-space in the strict sense of Parts I to IV: a compact convex body with non-empty interior, and countably many isometric "
       "copies cover space, have pairwise disjoint interiors and are locally finite. Nine theorems hold for every parameter value "
       "in their hypotheses (9-II, 9-II-0, 9-III, 9-X with 9-X-2, 9-X-1, 9-XII with 9-XII-0, each with one stated cutting plane; "
@@ -333,7 +333,7 @@ Submission, when the author decides: <https://submit.palomar-registry.org/>.
 
 Goldberg (1976, 1979, 1981, 1982) for the pieces and constructions. The polyhedra 9-XXIII to 9-XXVII are E. Koch's
 (*Wirkungsbereichspolyeder und Wirkungsbereichsteilungen zu kubischen Gitterkomplexen*, Dissertation, Marburg 1972; E. Koch and
-W. Fischer, Z. Kristallogr. 135 (1972) 73); here they are rebuilt from the definition, and their identification with Koch's
+W. Fischer, Z. Kristallogr. 135 (1972) 73); here each is rebuilt as the convex hull of the exact corners of a Dirichlet region, and their identification with Koch's
 numbers rests on Goldberg's formulas, numbers of edges and symmetry. Federico, Brückner and Grace as cited in the paper. Mathlib and the Lean FRO toolchain.
 
 ## Licence
