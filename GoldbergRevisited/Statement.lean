@@ -825,7 +825,7 @@ def goldberg9VI : Set Space :=
 def goldberg9VII : Set Space :=
   Octahedra.tenOfDiamonds ∩ {z | inner ℝ (!₂[1, -3, 0] : Space) z ≤ 0}
 
-/-- the 120-degree wedge about `(1,1,1)` between the half-planes towards `(2,-1,-1)` and `(-1,2,-1)` -/
+/-- the 120-degree wedge about `(1,1,1)` between the half-planes towards `(2,-1,-1)` and `(-1,-1,2)` -/
 def p5w8cone : Set Space :=
   {z | 0 ≤ inner ℝ (!₂[0, (-1), 1] : Space) z} ∩ {z | 0 ≤ inner ℝ (!₂[1, (-1), 0] : Space) z}
 
