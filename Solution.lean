@@ -132,6 +132,12 @@ theorem goldberg9XXII_fillsSpace : FillsSpace goldberg9XXII := by
 theorem goldberg9XXII1_fillsSpace : FillsSpace goldberg9XXII1 := by
   exact _root_.GoldbergRevisited.goldberg9XXII1_fillsSpace
 
+theorem goldberg10XXIII_fillsSpace : FillsSpace goldberg10XXIII := by
+  exact _root_.GoldbergRevisited.goldberg10XXIII_fillsSpace
+
+theorem goldberg8XXXIX_fillsSpace : FillsSpace goldberg8XXXIX := by
+  exact _root_.GoldbergRevisited.goldberg8XXXIX_fillsSpace
+
 theorem goldberg9XXX_fillsSpace {a : ℝ} (ha : 0 < a) : FillsSpace (Octahedra.stretch111 a '' goldberg9XXX) := by
   exact _root_.GoldbergRevisited.goldberg9XXX_stretch_fillsSpace ha
 

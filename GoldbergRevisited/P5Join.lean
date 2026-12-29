@@ -164,6 +164,26 @@ theorem goldberg9XXII_fillsSpace : FillsSpace goldberg9XXII :=
     (image_eq_of_invol p5u0S_invol p5u0S_sub) p5u0S_invol (ne_zero_of_coord 0 (by simp)) 3
     (fun z => by rw [p5u0S_apply]; simp [inner3] <;> ring)
 
+/-- **Goldberg's 10-XXIII**: the half of the eleven-faced union by the plane through its 2-fold axis with normal `!₂[1, 0, (-2)]`
+(10144-48) -/
+def goldberg10XXIII : Set Space := p5union0 ∩ {z | inner ℝ (!₂[1, 0, (-2)] : Space) z ≤ 3}
+
+/-- **10-XXIII fills space** -/
+theorem goldberg10XXIII_fillsSpace : FillsSpace goldberg10XXIII :=
+  fillsSpace_half p5union0_fillsSpace (by rw [p5union0]; exact (Set.toFinite _).isCompact_convexHull (𝕜 := ℝ)) (by rw [p5union0]; exact convex_convexHull ℝ _) p5u0S
+    (image_eq_of_invol p5u0S_invol p5u0S_sub) p5u0S_invol (ne_zero_of_coord 0 (by simp)) 3
+    (fun z => by rw [p5u0S_apply]; simp [inner3] <;> ring)
+
+/-- **Goldberg's 8-XXXIX**: the half of the eleven-faced union by the plane through its 2-fold axis with normal `!₂[1, 0, (-1)]`
+(143-36) -/
+def goldberg8XXXIX : Set Space := p5union0 ∩ {z | inner ℝ (!₂[1, 0, (-1)] : Space) z ≤ 2}
+
+/-- **8-XXXIX fills space** -/
+theorem goldberg8XXXIX_fillsSpace : FillsSpace goldberg8XXXIX :=
+  fillsSpace_half p5union0_fillsSpace (by rw [p5union0]; exact (Set.toFinite _).isCompact_convexHull (𝕜 := ℝ)) (by rw [p5union0]; exact convex_convexHull ℝ _) p5u0S
+    (image_eq_of_invol p5u0S_invol p5u0S_sub) p5u0S_invol (ne_zero_of_coord 0 (by simp)) 2
+    (fun z => by rw [p5u0S_apply]; simp [inner3] <;> ring)
+
 /-- the corners of the eleven-faced union of four eighths `pin (1/4) 1/2` (two of each hand) -/
 def p5u1Corners : List Q3 := [![0, 0, -3], ![0, 0, 0], ![1/2, 1, -2], ![1/2, 1, -1], ![1, -1/2, -2], ![1, -1/2, -1], ![1, 1/2, -4], ![1, 1/2, 1], ![1, 1, -3], ![1, 1, 0], ![3/2, 1, -2], ![3/2, 1, -1], ![2, 0, -3], ![2, 0, 0]]
 

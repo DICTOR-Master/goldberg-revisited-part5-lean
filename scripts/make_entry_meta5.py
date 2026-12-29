@@ -40,6 +40,8 @@ NOTE = {
  'goldberg9XXI1_fillsSpace': "9-XXI-1: the join of the eighth pin (1/4) (1/2) (7-XXVII-1) with its mirror image, " + ONE + ".",
  'goldberg9XXII_fillsSpace': "9-XXII: the half of the eleven-faced union of four 7-XXVII by the plane 2x - z = 3, " + ONE + ".",
  'goldberg9XXII1_fillsSpace': "9-XXII-1: the half of the eleven-faced union of four 7-XXVII-1 by the plane x/2 - 3z = 5, " + ONE + ".",
+ 'goldberg10XXIII_fillsSpace': "10-XXIII: the half of the eleven-faced union of four 7-XXVII behind 9-XXII by the plane x - 2z = 3 through its 2-fold axis, " + ONE + " (by exact computation, not Lean: ten faces, 10144-48, 20 edges).",
+ 'goldberg8XXXIX_fillsSpace': "8-XXXIX: the half of the same union by the plane x - z = 2 through its 2-fold axis, " + ONE + " (by exact computation, not Lean: eight faces, 143-36, 15 edges).",
  'goldberg9XXX_fillsSpace': "9-XXX: the half of the twelve-faced union of four 7-XXIX (f = 1/4, two of each hand) by the plane -x - 4y + 2z = 6 through its 2-fold axis; the member of height sqrt 6/2, given scaled by sqrt 2 with the prism axis along (1, 1, 1), and every stretch by a > 0 along that axis (every height of the prism; f = 1/4 only).",
  'goldberg9XXIII_fillsSpace': "9-XXIII (Koch 9/10-1): the convex hull of the exact corners of the Dirichlet region of the point (0, 0, 1/4) in its orbit under the cubic space group I4_132 (no. 214; cubic cell edge 1) (by exact computation, not Lean: 234-46, 17 edges)."+KOCH,
  'goldberg9XXIV_fillsSpace': "9-XXIV (Koch 9/8-1): the convex hull of the exact corners of the Dirichlet region of the point (1/12, 1/4, 5/12) in its orbit under I432 (no. 211) (by exact computation, not Lean: 36-224, 15 edges)."+KOCH,
@@ -58,8 +60,9 @@ NOTE = {
 }
 for s in short: assert s in NOTE, s
 PAR13 = ['goldberg13I_fillsSpace', 'goldberg13I0_fillsSpace']
-FILL = [s for s in short if s.endswith('_fillsSpace') and s != 'further_fillsSpace' and s not in PAR13]; FACT = [s for s in short if not s.endswith('_fillsSpace')]
-assert len(FILL) == 39 and len(short) == 48
+HALVES = ['goldberg10XXIII_fillsSpace', 'goldberg8XXXIX_fillsSpace']   # two other halves of the union behind 9-XXII (ten and eight faces)
+FILL = [s for s in short if s.endswith('_fillsSpace') and s != 'further_fillsSpace' and s not in PAR13 and s not in HALVES]; FACT = [s for s in short if not s.endswith('_fillsSpace')]
+assert len(FILL) == 39 and len(short) == 50
 LIBX = ("Proved but not compared, in the separate library `GoldbergFurther` (modules P5KB to P5KF; not a default target and not imported by `Solution`; `lake build GoldbergFurther` builds it, one module at a time), five more nine-faced "
         "Dirichlet regions that are not in Goldberg's table and may occur in Koch's dissertation (1972), which we have not seen: "
         "`ennea252_38_fillsSpace` (Pn-3m, no. 224, origin at -43m, point (1/12, 1/3, 1/3); 252-38, 18 edges), `ennea1125_127_fillsSpace` (I432, point (1/24, 7/24, 5/12); 1125-127, 17 edges), "
@@ -107,6 +110,7 @@ def src(s):
     if s in FILL: return "Part V Theorem 1 (the space-filling part), " + NOTE[s].split(':')[0]
     if s in PAR13: return "Part V Section 4.11, " + NOTE[s].split(':')[0].split(' (')[0]
     if s == 'further_fillsSpace': return "Part V Section 7, Table 2 (the three rows marked compared)"
+    if s in HALVES: return "Goldberg's " + NOTE[s].split(':')[0] + ", a half of the union of four 7-XXVII behind 9-XXII"
     if 'formulas' in s: return "Part V Section 5 (A), thirty or thirty-one formulas"
     return "Part V Section 5, the printed cells"
 al = '\n'.join(f'''    - source: "{src(s)}"
@@ -131,7 +135,7 @@ project:
       "of different formulas (31, not 30 as the text says). " + SHARED + " This formalises the space-filling part of Theorem 1 of "
       "DICTO's Part V paper (paper #140, DOI 10.5281/zenodo.25718870) for the rebuilt solid of each of the forty-one symbols "
       "(thirty-nine theorems: 9-X-2 and 9-XII-0 are the members L = 0 of the statements for 9-X and 9-XII), the parents 13-I and "
-      "13-I-0, its Section 5 table facts, and three further space-fillers of its Section 7 that are not in Goldberg's table. The "
+      "13-I-0, its Section 5 table facts, and three further space-fillers of its Section 7 that are not in Goldberg's table; and Goldberg's 10-XXIII and 8-XXXIX, two other halves of the union of four 7-XXVII behind 9-XXII, by other planes through its 2-fold axis. The "
       "other part of Theorem 1, that each rebuilt solid is a convex enneahedron with Goldberg's printed number of edges and "
       "face-vertex formula, and the identification of each rebuilt solid with Goldberg's symbol, are exact computations and "
       "readings of the paper and are not formalised.", '    ')}
@@ -154,7 +158,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.25718870 (all versions: https://doi.org/10.5281/zenodo.25677903)"
     relationship: "formalizes"
     note: >-
-{wrap("The space-filling part of Theorem 1 for the rebuilt solid of each of the forty-one symbols (thirty-nine theorems, with the parents 13-I and 13-I-0), the table facts of Section 5, and three of the further space-fillers of Section 7, as stated in the theorems below. " + LIBX + " Not formalised: " + NOT, I6)}
+{wrap("The space-filling part of Theorem 1 for the rebuilt solid of each of the forty-one symbols (thirty-nine theorems, with the parents 13-I and 13-I-0), the table facts of Section 5, and three of the further space-fillers of Section 7, as stated in the theorems below; also 10-XXIII and 8-XXXIX, two other halves of the union behind 9-XXII. " + LIBX + " Not formalised: " + NOT, I6)}
     license: "CC-BY-SA-4.0"
     author_endorsement: "participated"
   - title: "On the space-filling enneahedra"
@@ -200,17 +204,17 @@ sources:
 related_formalizations:
   - id: "PALOMAR-2026-12-06-000062"
     relationship: "other"
-    note: "DICTO's Part I entry (goldberg-revisited-lean). Shared: the definitions Space, IsConvexBody, IsTiling, FillsSpace and the other Part I definitions of the Parts I-II block, word for word. New here: the namespace GoldbergRevisited.Enneahedra and all 48 theorems; no theorem of that entry is restated."
+    note: "DICTO's Part I entry (goldberg-revisited-lean). Shared: the definitions Space, IsConvexBody, IsTiling, FillsSpace and the other Part I definitions of the Parts I-II block, word for word. New here: the namespace GoldbergRevisited.Enneahedra and all 50 theorems; no theorem of that entry is restated."
   - id: "PALOMAR-2026-12-12-000015"
     relationship: "other"
-    note: "DICTO's Part II entry (goldberg-revisited-part2-lean). Shared: the Parts I-II definitions block, word for word, and library modules. New here: the namespace Enneahedra and all 48 theorems; no theorem of that entry is restated."
+    note: "DICTO's Part II entry (goldberg-revisited-part2-lean). Shared: the Parts I-II definitions block, word for word, and library modules. New here: the namespace Enneahedra and all 50 theorems; no theorem of that entry is restated."
   - id: "PALOMAR-2026-12-19-000331"
     relationship: "other"
-    note: "DICTO's Part III entry (goldberg-revisited-part3-lean). Shared: library modules; its capped prisms (the arms 9-I-1 to 9-I-3), pinwheel pieces, truncated octahedron and hexagonal prism are parents here, given by the corner lists of the namespace Octahedra, not in the wording of that entry's definitions. That the three capped prisms fill space is proved by library lemmas of that entry (capPrism2_fillsSpace, capPrism4_fillsSpace, capPrism1_fillsSpace), which are not among its compared theorems. New here: the namespace Enneahedra and all 48 theorems (forty-two FillsSpace theorems and six table statements); no compared theorem of that entry is restated."
+    note: "DICTO's Part III entry (goldberg-revisited-part3-lean). Shared: library modules; its capped prisms (the arms 9-I-1 to 9-I-3), pinwheel pieces, truncated octahedron and hexagonal prism are parents here, given by the corner lists of the namespace Octahedra, not in the wording of that entry's definitions. That the three capped prisms fill space is proved by library lemmas of that entry (capPrism2_fillsSpace, capPrism4_fillsSpace, capPrism1_fillsSpace), which are not among its compared theorems. New here: the namespace Enneahedra and all 50 theorems (forty-four FillsSpace theorems and six table statements); no compared theorem of that entry is restated."
 
 status:
   scope: >-
-{wrap("Formalised: FillsSpace for the solid rebuilt for each of the forty-one symbols of Goldberg's 1982 table, in thirty-nine theorems (" + ', '.join(FILL) + "), for the parents 13-I and 13-I-0 (" + ', '.join(PAR13) + "), for three further space-fillers (further_fillsSpace), and the table facts (" + ', '.join(FACT) + "). Not formalised: " + NOT, '    ')}
+{wrap("Formalised: FillsSpace for the solid rebuilt for each of the forty-one symbols of Goldberg's 1982 table, in thirty-nine theorems (" + ', '.join(FILL) + "), for the parents 13-I and 13-I-0 (" + ', '.join(PAR13) + "), for three further space-fillers (further_fillsSpace), for Goldberg's 10-XXIII and 8-XXXIX, two other halves of the union behind 9-XXII (" + ', '.join(HALVES) + "), and the table facts (" + ', '.join(FACT) + "). Not formalised: " + NOT, '    ')}
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -263,6 +267,7 @@ isometric copies cover space, have pairwise disjoint interiors and are locally f
 - Theorem 1 (the space-filling part), the other thirty symbols: the rebuilt solid fills space, one stated member each (with the line above: a rebuilt solid for each of the forty-one symbols, thirty-nine theorems) :: construction :: {', '.join(s for s in FILL if s not in PARAM)} :: the stated member is the rebuilt solid itself (Section 4 of the paper); that it is Goldberg's solid, with nine faces and his edges and formula, is not a Lean statement
 - Section 4.11, the parents 13-I and 13-I-0, as rebuilt from Goldberg's top views, fill space :: construction :: {', '.join(PAR13)} :: the stated members themselves
 - Section 7, three further space-fillers that are not in Goldberg's table (the three rows of Table 2 marked compared) :: construction :: further_fillsSpace :: the three stated solids themselves
+- Goldberg's 10-XXIII and 8-XXXIX: two other halves of the union of four 7-XXVII behind 9-XXII, by the planes x - 2z = 3 and x - z = 2 through its 2-fold axis, fill space (the half-turn (2 - x, y, -2 - z) about the axis exchanges the two halves, as for 9-XXII) :: construction :: {', '.join(HALVES)} :: the stated members themselves; their faces, edges and formulas (10144-48 with 20 edges, 143-36 with 15 edges) are exact computations, not Lean statements
 - Section 5, the arithmetic of the forty-one printed rows as transcribed and the count of formulas :: structure :: {', '.join(FACT)} :: decided by the kernel over the whole transcribed table; the control fails as it must
 
 {LIBX}

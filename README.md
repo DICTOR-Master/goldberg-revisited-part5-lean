@@ -42,7 +42,7 @@ section `automation`.
 
 ## The result
 
-48 theorems in `Challenge.lean` (statements, `sorry`) and `Solution.lean` (proofs from the library):
+50 theorems in `Challenge.lean` (statements, `sorry`) and `Solution.lean` (proofs from the library):
 
 - `goldberg9I1_fillsSpace`: 9-I-1: the arm of the seven-cube star cluster (Part III's capped prism, box height 2), as rebuilt, one member.
 - `goldberg9I2_fillsSpace`: 9-I-2: the arm of the thirteen-cube star (box height 4), as rebuilt, one member.
@@ -77,6 +77,8 @@ section `automation`.
 - `goldberg9XXI1_fillsSpace`: 9-XXI-1: the join of the eighth pin (1/4) (1/2) (7-XXVII-1) with its mirror image, as rebuilt, one member.
 - `goldberg9XXII_fillsSpace`: 9-XXII: the half of the eleven-faced union of four 7-XXVII by the plane 2x - z = 3, as rebuilt, one member.
 - `goldberg9XXII1_fillsSpace`: 9-XXII-1: the half of the eleven-faced union of four 7-XXVII-1 by the plane x/2 - 3z = 5, as rebuilt, one member.
+- `goldberg10XXIII_fillsSpace`: 10-XXIII: the half of the eleven-faced union of four 7-XXVII behind 9-XXII by the plane x - 2z = 3 through its 2-fold axis, as rebuilt, one member (by exact computation, not Lean: ten faces, 10144-48, 20 edges).
+- `goldberg8XXXIX_fillsSpace`: 8-XXXIX: the half of the same union by the plane x - z = 2 through its 2-fold axis, as rebuilt, one member (by exact computation, not Lean: eight faces, 143-36, 15 edges).
 - `goldberg9XXX_fillsSpace`: 9-XXX: the half of the twelve-faced union of four 7-XXIX (f = 1/4, two of each hand) by the plane -x - 4y + 2z = 6 through its 2-fold axis; the member of height sqrt 6/2, given scaled by sqrt 2 with the prism axis along (1, 1, 1), and every stretch by a > 0 along that axis (every height of the prism; f = 1/4 only).
 - `goldberg9XXIII_fillsSpace`: 9-XXIII (Koch 9/10-1): the convex hull of the exact corners of the Dirichlet region of the point (0, 0, 1/4) in its orbit under the cubic space group I4_132 (no. 214; cubic cell edge 1) (by exact computation, not Lean: 234-46, 17 edges). Matched to Koch's polyhedron of that number (Dissertation, Marburg 1972; Koch and Fischer, Z. Kristallogr. 135 (1972) 73) by Goldberg's formula, number of edges and symmetry; neither the match nor that the hull is the Dirichlet region is a Lean statement; one member.
 - `goldberg9XXIV_fillsSpace`: 9-XXIV (Koch 9/8-1): the convex hull of the exact corners of the Dirichlet region of the point (1/12, 1/4, 5/12) in its orbit under I432 (no. 211) (by exact computation, not Lean: 36-224, 15 edges). Matched to Koch's polyhedron of that number (Dissertation, Marburg 1972; Koch and Fischer, Z. Kristallogr. 135 (1972) 73) by Goldberg's formula, number of edges and symmetry; neither the match nor that the hull is the Dirichlet region is a Lean statement; one member.

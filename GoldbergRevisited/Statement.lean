@@ -913,6 +913,16 @@ def union9XXII : Set Space := convexHull ℝ {!₂[0, 0, (-2)], !₂[0, 0, 0], !
 def goldberg9XXII : Set Space :=
   union9XXII ∩ {z | inner ℝ (!₂[2, 0, -1] : Space) z ≤ 3}
 
+/-- **10-XXIII: half of the eleven-faced union of four 7-XXVII** by the plane `x - 2z = 3` through its 2-fold axis (ten faces; not
+an enneahedron) -/
+def goldberg10XXIII : Set Space :=
+  union9XXII ∩ {z | inner ℝ (!₂[1, 0, -2] : Space) z ≤ 3}
+
+/-- **8-XXXIX: half of the eleven-faced union of four 7-XXVII** by the plane `x - z = 2` through its 2-fold axis (eight faces; not
+an enneahedron) -/
+def goldberg8XXXIX : Set Space :=
+  union9XXII ∩ {z | inner ℝ (!₂[1, 0, -1] : Space) z ≤ 2}
+
 /-- the union of four eighths `pin (1/4) (1/2)` (two of each hand; eleven faces, 10(10)0-4(10)) -/
 def union9XXII1 : Set Space := convexHull ℝ {!₂[0, 0, (-3)], !₂[0, 0, 0], !₂[(1/2), 1, (-2)], !₂[(1/2), 1, (-1)], !₂[1, (-1/2), (-2)], !₂[1, (-1/2), (-1)], !₂[1, (1/2), (-4)], !₂[1, (1/2), 1], !₂[1, 1, (-3)], !₂[1, 1, 0], !₂[(3/2), 1, (-2)], !₂[(3/2), 1, (-1)], !₂[2, 0, (-3)], !₂[2, 0, 0]}
 

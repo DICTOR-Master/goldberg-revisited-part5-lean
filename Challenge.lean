@@ -28,7 +28,9 @@ prism along `(1,1,1)`, where all corners are rational; the theorems are for the 
 member each, matched to E. Koch's regions (Dissertation, Marburg 1972) by Goldberg's rows. Where a definition below says "the
 Dirichlet region", it is this hull; that the hull is the region, the match with Koch's numbers, the numbers of faces and edges,
 and that the rebuilt 13-I and 13-I-0 are Goldberg's, are not Lean statements. 9-XIII to 9-XVI are the halves of Goldberg's 13-I and 13-I-0 (1979), rebuilt from
-interlocking layers, one member each, given in the coordinates `(x, y, z/h)` where the corners are rational; `further_fillsSpace` is for three nine-faced solids that are not in Goldberg's table. The definitions block begins with the Parts I-II block and the namespace
+interlocking layers, one member each, given in the coordinates `(x, y, z/h)` where the corners are rational; `further_fillsSpace` is for three nine-faced solids that are not in Goldberg's table. `goldberg10XXIII_fillsSpace` and
+`goldberg8XXXIX_fillsSpace` are for Goldberg's 10-XXIII and 8-XXXIX, two other halves of the union of four 7-XXVII behind 9-XXII,
+by other planes through its 2-fold axis. The definitions block begins with the Parts I-II block and the namespace
 `Octahedra` taken from the Part IV entry (the terms word for word; some docstrings are worded differently; `axisMap` is from an earlier commit of that entry), because the statements use `Space`, `FillsSpace` and the parents from them.
 -/
 
@@ -768,6 +770,16 @@ def union9XXII : Set Space := convexHull ℝ {!₂[0, 0, (-2)], !₂[0, 0, 0], !
 def goldberg9XXII : Set Space :=
   union9XXII ∩ {z | inner ℝ (!₂[2, 0, -1] : Space) z ≤ 3}
 
+/-- **10-XXIII: half of the eleven-faced union of four 7-XXVII** by the plane `x - 2z = 3` through its 2-fold axis (ten faces; not
+an enneahedron) -/
+def goldberg10XXIII : Set Space :=
+  union9XXII ∩ {z | inner ℝ (!₂[1, 0, -2] : Space) z ≤ 3}
+
+/-- **8-XXXIX: half of the eleven-faced union of four 7-XXVII** by the plane `x - z = 2` through its 2-fold axis (eight faces; not
+an enneahedron) -/
+def goldberg8XXXIX : Set Space :=
+  union9XXII ∩ {z | inner ℝ (!₂[1, 0, -1] : Space) z ≤ 2}
+
 /-- the union of four eighths `pin (1/4) (1/2)` (two of each hand; eleven faces, 10(10)0-4(10)) -/
 def union9XXII1 : Set Space := convexHull ℝ {!₂[0, 0, (-3)], !₂[0, 0, 0], !₂[(1/2), 1, (-2)], !₂[(1/2), 1, (-1)], !₂[1, (-1/2), (-2)], !₂[1, (-1/2), (-1)], !₂[1, (1/2), (-4)], !₂[1, (1/2), 1], !₂[1, 1, (-3)], !₂[1, 1, 0], !₂[(3/2), 1, (-2)], !₂[(3/2), 1, (-1)], !₂[2, 0, (-3)], !₂[2, 0, 0]}
 
@@ -953,6 +965,10 @@ theorem goldberg9XXI1_fillsSpace : FillsSpace goldberg9XXI1 := by sorry
 theorem goldberg9XXII_fillsSpace : FillsSpace goldberg9XXII := by sorry
 
 theorem goldberg9XXII1_fillsSpace : FillsSpace goldberg9XXII1 := by sorry
+
+theorem goldberg10XXIII_fillsSpace : FillsSpace goldberg10XXIII := by sorry
+
+theorem goldberg8XXXIX_fillsSpace : FillsSpace goldberg8XXXIX := by sorry
 
 theorem goldberg9XXX_fillsSpace {a : ℝ} (ha : 0 < a) : FillsSpace (Octahedra.stretch111 a '' goldberg9XXX) := by sorry
 
