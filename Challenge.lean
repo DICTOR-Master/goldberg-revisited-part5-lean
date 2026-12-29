@@ -29,7 +29,7 @@ member each, matched to E. Koch's regions (Dissertation, Marburg 1972) by Goldbe
 Dirichlet region", it is this hull; that the hull is the region, the match with Koch's numbers, the numbers of faces and edges,
 and that the rebuilt 13-I and 13-I-0 are Goldberg's, are not Lean statements. 9-XIII to 9-XVI are the halves of Goldberg's 13-I and 13-I-0 (1979), rebuilt from
 interlocking layers, one member each, given in the coordinates `(x, y, z/h)` where the corners are rational; `further_fillsSpace` is for three nine-faced solids that are not in Goldberg's table. The definitions block begins with the Parts I-II block and the namespace
-`Octahedra` of the Part IV entry, word for word except three corrected docstrings (`hexT`, `pent7II`, `goldberg8V`), because the statements use `Space`, `FillsSpace` and the parents from them.
+`Octahedra` taken from the Part IV entry (the terms word for word; some docstrings are worded differently; `axisMap` is from an earlier commit of that entry), because the statements use `Space`, `FillsSpace` and the parents from them.
 -/
 
 namespace GoldbergRevisited

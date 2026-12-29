@@ -65,14 +65,14 @@ def pinH (f H : ℝ) : Set Space := convexHull ℝ {pts('pinHPts', 'Hepta7XXVII.
 d(f'''def pin6H (f H : ℝ) : Set Space := convexHull ℝ {pts('pin6HPts', 'Hepta7XXVIII.lean').replace('-H - g', '-H - 0')}''')
 d(f'''def pin3H (f H : ℝ) : Set Space := convexHull ℝ {pts('pin3HPts', 'Hepta7XXIX.lean').replace('-H - g', '-H - 0')}''')
 d('''def zslab (h : ℝ) : Set Space := {z | -h ≤ z 2 ∧ z 2 ≤ h}''')
-d('''/-- the regular hexagonal prism of inradius `1/2` and height `2h` (corners on the x- and y-axes as in 8-XXVII-0) -/
+d('''/-- the regular hexagonal prism of inradius `1/2` and height `2h` (two corners on the y-axis and the midpoints of two sides on the x-axis, as in 8-XXVII-0) -/
 def hexT (h : ℝ) : Set Space :=
   (fun z : Space => !₂[-(Real.sqrt 3 / 3) * z 1, Real.sqrt 3 / 3 * z 0, z 2]) ''
     ({z | 0 * z 0 + 1 * z 1 + 0 * z 2 ≤ Real.sqrt 3 / 2} ∩ {z | 0 * z 0 + -1 * z 1 + 0 * z 2 ≤ Real.sqrt 3 / 2} ∩
       {z | Real.sqrt 3 * z 0 + 1 * z 1 + 0 * z 2 ≤ Real.sqrt 3} ∩ {z | -Real.sqrt 3 * z 0 + -1 * z 1 + 0 * z 2 ≤ Real.sqrt 3} ∩
       {z | -Real.sqrt 3 * z 0 + 1 * z 1 + 0 * z 2 ≤ Real.sqrt 3} ∩ {z | Real.sqrt 3 * z 0 + -1 * z 1 + 0 * z 2 ≤ Real.sqrt 3} ∩
       {z | 0 * z 0 + 0 * z 1 + 1 * z 2 ≤ h} ∩ {z | 0 * z 0 + 0 * z 1 + -1 * z 2 ≤ h})''')
-d('''/-- Part III's prism over the type-2 pentagon `(0, 3/8), (-1/4, 5/8), (-11/8, 1/2), (-1, -3/8), (-3/8, -1/2)` of height `H` -/
+d('''/-- Part III's prism over the type-2 pentagon `(0, 3/8), (-1/4, 5/8), (-9/8, 1/2), (-1, -3/8), (-1/8, -1/2)` of height `H` -/
 def pent7II (H : ℝ) : Set Space :=
   convexHull ℝ ((fun p : ℝ × ℝ => !₂[p.1, p.2, 0]) '' {(0, 3 / 8), (-1 / 4, 5 / 8), (-1 / 4 - 1 / 2 * (2 + -1 / 4), 5 / 8 + 1 / 2 * (3 / 8 - 5 / 8)), (-1, -(3 / 8)), (-1 / 4 - 1 / 2 * (2 + -1 / 4) + 1, -(5 / 8 + 1 / 2 * (3 / 8 - 5 / 8)))} ∪
     (fun p : ℝ × ℝ => !₂[p.1, p.2, H]) '' {(0, 3 / 8), (-1 / 4, 5 / 8), (-1 / 4 - 1 / 2 * (2 + -1 / 4), 5 / 8 + 1 / 2 * (3 / 8 - 5 / 8)), (-1, -(3 / 8)), (-1 / 4 - 1 / 2 * (2 + -1 / 4) + 1, -(5 / 8 + 1 / 2 * (3 / 8 - 5 / 8)))})''')
@@ -107,7 +107,7 @@ P = [
  ('goldberg8IIs', ' (t r : ℝ)', f'p8IIsPrism ∩ {m3}', "8-II-s and 8-II-s-0: halves of a symmetric member of 8-II by planes through its 2-fold axis"),
  ('goldberg8IIIs', ' (t r : ℝ)', f"hexMap '' (p8IIIPrism ∩ {m4})", "8-III-s and 8-III-s-0: halves of 8-III by planes through its 2-fold axis"),
  ('goldberg8IV', ' (w b c L dx n₀ n₁ n₂ d : ℝ)', 'hexQ w b c L dx ∩ {z | inner ℝ (!₂[n₀, n₁, n₂] : Space) z ≤ d}', "8-IV: central halves of the prism over a centrally symmetric hexagon with a mirror line"),
- ('goldberg8V', ' (lam : ℝ)', "stretch111 lam '' bipyramid", "8-V: the square bipyramid stretched along its 3-fold axis"),
+ ('goldberg8V', ' (lam : ℝ)', "stretch111 lam '' bipyramid", "8-V: the square bipyramid stretched along `(1,1,1)`"),
  ('goldberg8XXIX', ' (lam : ℝ) (n : Space)', 'goldberg8V lam ∩ {z | inner ℝ n z ≤ 0}', "8-XXIX: central halves of 8-V"),
  ('goldberg8VI', '', 'gable', "8-VI: the gabled rhombohedron"),
  ('goldberg8VI0', '', 'fused', "8-VI-0: the fused prisms"),

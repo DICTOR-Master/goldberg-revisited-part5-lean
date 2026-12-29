@@ -32,10 +32,10 @@ open scoped Pointwise
 
 section Cell13
 
-/-- the corners of 13-III in the frame -/
+/-- the corners of 13-III-0 in the frame -/
 def c13PtsZ : Set Space := {!₂[(-1), 1, (1/2)], !₂[(-2/3), (1/3), 0], !₂[(-2/3), (1/3), 1], !₂[(-1/3), (-1/3), 0], !₂[(-1/3), (-1/3), 1], !₂[(-1/3), (2/3), 0], !₂[(-1/3), (2/3), 1], !₂[0, (-1), (1/2)], !₂[0, 0, (3/2)], !₂[(1/3), (-2/3), 0], !₂[(1/3), (-2/3), 1], !₂[(1/3), (1/3), 0], !₂[(1/3), (1/3), 1], !₂[(2/3), (-1/3), 0], !₂[(2/3), (-1/3), 1], !₂[1, 0, (1/2)]}
 
-/-- **13-III in the triangular frame** (one member) -/
+/-- **13-III-0 in the triangular frame** (one member) -/
 def c13Z : Set Space := convexHull ℝ c13PtsZ
 
 theorem isCompact_c13Z : IsCompact c13Z := by
@@ -1689,7 +1689,7 @@ theorem c13_volumeZ : ENNReal.ofReal (3/2) ≤ volume c13Z := by
   refine hsum.trans (le_trans ?_ (measure_mono hsub))
   exact union_ge (tet_meas _ _ _ _) q13N18Z (union_ge (tet_meas _ _ _ _) q13N17Z (union_ge (tet_meas _ _ _ _) q13N16Z (union_ge (tet_meas _ _ _ _) q13N15Z (union_ge (tet_meas _ _ _ _) q13N14Z (union_ge (tet_meas _ _ _ _) q13N13Z (union_ge (tet_meas _ _ _ _) q13N12Z (union_ge (tet_meas _ _ _ _) q13N11Z (union_ge (tet_meas _ _ _ _) q13N10Z (union_ge (tet_meas _ _ _ _) q13N9Z (union_ge (tet_meas _ _ _ _) q13N8Z (union_ge (tet_meas _ _ _ _) q13N7Z (union_ge (tet_meas _ _ _ _) q13N6Z (union_ge (tet_meas _ _ _ _) q13N5Z (union_ge (tet_meas _ _ _ _) q13N4Z (union_ge (tet_meas _ _ _ _) q13N3Z (union_ge (tet_meas _ _ _ _) q13N2Z (union_ge (tet_meas _ _ _ _) q13N1Z (q13T0_volZ) q13T1_volZ) q13T2_volZ) q13T3_volZ) q13T4_volZ) q13T5_volZ) q13T6_volZ) q13T7_volZ) q13T8_volZ) q13T9_volZ) q13T10_volZ) q13T11_volZ) q13T12_volZ) q13T13_volZ) q13T14_volZ) q13T15_volZ) q13T16_volZ) q13T17_volZ) q13T18_volZ
 
-/-- **13-III: the tiling, moved from the frame into space** (the up piece and the down piece, layer on layer) -/
+/-- **13-III-0: the tiling, moved from the frame into space** (the up piece and the down piece, layer on layer) -/
 theorem c13_isTilingZ : IsTiling (hexF '' c13Z) (fun p : Fin 2 × (Fin 3 → ℤ) =>
     (q13RFamZ p.1).trans (AffineIsometryEquiv.constVAdd ℝ Space (latR (fun i => hexF (q13BZ i)) p.2))) := by
   have hdet : rdet (q13BZ 0) (q13BZ 1) (q13BZ 2) = 3 := by simp [q13BZ, rdet]; norm_num
@@ -1711,12 +1711,12 @@ theorem c13_isTilingZ : IsTiling (hexF '' c13Z) (fun p : Fin 2 × (Fin 3 → ℤ
           norm_num
       _ ≤ _ := by gcongr
 
-/-- **Goldberg's 13-III fills space** -/
+/-- **Goldberg's 13-III-0 fills space** -/
 theorem c13_fillsSpaceZ : FillsSpace (hexF '' c13Z) := ⟨_, _, c13_isTilingZ⟩
 
 def goldberg13IIIZ : Set Space := hexF '' c13Z
 
-/-- **13-III fills space** -/
+/-- **13-III-0 fills space** -/
 theorem goldberg13III_fillsSpaceZ : FillsSpace goldberg13IIIZ := c13_fillsSpaceZ
 
 theorem q13C0Z : hexF !₂[(-1), 1, (1/2)] = !₂[(-1/2), ((1/2) * √3), (1/2)] := by
@@ -1767,7 +1767,7 @@ theorem q13C14Z : hexF !₂[(2/3), (-1/3), 1] = !₂[(1/2), ((-1/6) * √3), 1] 
 theorem q13C15Z : hexF !₂[1, 0, (1/2)] = !₂[1, 0, (1/2)] := by
   rw [hexF_apply]; ext i; fin_cases i <;> simp <;> ring
 
-/-- **the corners of 13-III in space** (the up piece over the triangle with corners `(1, 0)`, `(-1/2, ±√3/2)`, layer height 2) -/
+/-- **the corners of 13-III-0 in space** (the up piece over the triangle with corners `(1, 0)`, `(-1/2, ±√3/2)`, layer height 1) -/
 theorem goldberg13III_eqZ : goldberg13IIIZ = convexHull ℝ {!₂[(-1/2), ((1/2) * √3), (1/2)], !₂[(-1/2), ((1/6) * √3), 0], !₂[(-1/2), ((1/6) * √3), 1], !₂[(-1/2), ((-1/6) * √3), 0], !₂[(-1/2), ((-1/6) * √3), 1], !₂[0, ((1/3) * √3), 0], !₂[0, ((1/3) * √3), 1], !₂[(-1/2), ((-1/2) * √3), (1/2)], !₂[0, 0, (3/2)], !₂[0, ((-1/3) * √3), 0], !₂[0, ((-1/3) * √3), 1], !₂[(1/2), ((1/6) * √3), 0], !₂[(1/2), ((1/6) * √3), 1], !₂[(1/2), ((-1/6) * √3), 0], !₂[(1/2), ((-1/6) * √3), 1], !₂[1, 0, (1/2)]} := by
   rw [goldberg13IIIZ, c13Z, ← LinearEquiv.coe_toLinearMap, LinearMap.image_convexHull]
   congr 1

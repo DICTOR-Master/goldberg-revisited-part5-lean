@@ -31,10 +31,10 @@ open scoped Pointwise
 
 section TrapezoidalCell
 
-/-- the eighteen corners of the trapezoidal honeycomb cell -/
+/-- the fourteen corners of the trapezoidal honeycomb cell 12-V-0 -/
 def trapPtsZ : Set Space := {!₂[(-3/2), 1, 0], !₂[(-1), 0, (-5/12)], !₂[(-1), 0, (5/12)], !₂[(-1/2), (-1), 0], !₂[0, (-1), (-1/12)], !₂[0, (-1), (1/12)], !₂[0, (1/2), (-5/6)], !₂[0, (1/2), (5/6)], !₂[0, 1, (-3/4)], !₂[0, 1, (3/4)], !₂[(1/2), (-1), 0], !₂[1, 0, (-5/12)], !₂[1, 0, (5/12)], !₂[(3/2), 1, 0]}
 
-/-- **Goldberg's trapezoidal honeycomb cell 12-V** (one member) -/
+/-- **Goldberg's trapezoidal honeycomb cell 12-V-0** (one member) -/
 def trap12VZ : Set Space := convexHull ℝ trapPtsZ
 
 theorem isCompact_trap12VZ : IsCompact trap12VZ := by
@@ -2939,7 +2939,7 @@ theorem trap12V_isTilingZ : IsTiling trap12VZ (fun p : Fin 4 × (Fin 3 → ℤ) 
           norm_num
       _ ≤ _ := by gcongr
 
-/-- **Goldberg's trapezoidal honeycomb cell 12-V fills space** -/
+/-- **Goldberg's trapezoidal honeycomb cell 12-V-0 fills space** -/
 theorem trap12V_fillsSpaceZ : FillsSpace trap12VZ := ⟨_, _, trap12V_isTilingZ⟩
 
 def trapReflXZ : Fin 3 → Fin 3 → ℝ := ![![-1, 0, 0], ![0, 1, 0], ![0, 0, 1]]

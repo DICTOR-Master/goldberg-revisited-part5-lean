@@ -20,18 +20,19 @@ of Goldberg's symbol is the paper's reading and is not a Lean statement.
 
 This entry extends DICTO's Part I to Part IV entries. The Part V definitions are in the namespace
 `GoldbergRevisited.Enneahedra`.
-The definitions block opens with the Parts I-II block (the definitions of DICTO's Part I and Part II entries, word for
-word) and the namespace `Octahedra` of DICTO's Part IV entry (its definitions as carried here, word for word, three
-docstrings corrected: hexT, pent7II, goldberg8V; it gives the Part III parents used here, the capped prisms, the
-pinwheel pieces, the truncated octahedron and the hexagonal prism, by corner lists, not in the wording of the Part III
-entry). The block also holds definitions of those entries that no statement here uses (the pentahedra and hexahedra of
-Parts I and II and most octahedra of Part IV); they are carried unchanged. The library modules of Parts I to IV that
-the proofs use are carried in `GoldbergRevisited/` (the lane imports of `scripts/chain_all.py` only order the build).
-One statement is shared with the Part IV entry: `goldberg9III_fillsSpace` is the instance n = (0, 3, -2), d = -L of
-its `goldberg8IV_fillsSpace` (every central plane of the hexagonal prism). The proofs of `goldberg9I1_fillsSpace`,
-`goldberg9I2_fillsSpace`, `goldberg9I3_fillsSpace` and `goldberg9VI_fillsSpace` are library lemmas of Parts III and IV
-(`capPrism2_fillsSpace`, `capPrism4_fillsSpace`, `capPrism1_fillsSpace`, `cell16Quarter_fillsSpace`), which are not
-compared theorems of those entries.
+The definitions block opens with the Parts I-II block (the definitions of DICTO's Part I and Part II entries as
+registered, word for word) and a namespace `Octahedra` taken from DICTO's Part IV entry: 87 definitions of that
+entry's namespace `Octahedra`, their terms word for word (some docstrings are worded differently), and `axisMap`, a
+definition from an earlier commit of that entry that no statement here uses. It gives the Part III parents used here,
+the capped prisms, the pinwheel pieces, the truncated octahedron and the hexagonal prism, by corner lists, not in the
+wording of the Part III entry. The block also holds definitions of those entries that no statement here uses (the
+pentahedra and hexahedra of Parts I and II and most octahedra of Part IV); their terms are carried unchanged. The
+library modules of Parts I to IV that the proofs use are carried in `GoldbergRevisited/` (the lane imports of
+`scripts/chain_all.py` only order the build). One statement is shared with the Part IV entry:
+`goldberg9III_fillsSpace` is the instance n = (0, 3, -2), d = -L of its `goldberg8IV_fillsSpace` (every central plane
+of the hexagonal prism). The proofs of `goldberg9I1_fillsSpace`, `goldberg9I2_fillsSpace`, `goldberg9I3_fillsSpace`
+and `goldberg9VI_fillsSpace` are library lemmas of Parts III and IV (`capPrism2_fillsSpace`, `capPrism4_fillsSpace`,
+`capPrism1_fillsSpace`, `cell16Quarter_fillsSpace`), which are not compared theorems of those entries.
 The whole definitions block is one verbatim stretch of `GoldbergRevisited/Statement.lean`
 (the Parts I-II block, then the namespaces Octahedra and Enneahedra), so that Lean's auxiliary proof constants get the
 same names in `Challenge` and `Solution`; the comparator matches them by name.

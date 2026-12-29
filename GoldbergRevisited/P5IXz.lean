@@ -223,7 +223,7 @@ theorem p9ix_coverZ : ∀ z ∈ c13Z, ∃ j, ∃ c ∈ c13Z ∩ p9ixconeZ, p9ixt
     · simp only [p9ixtau'Z, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
       rw [p9ixT0_applyZ, p9ixT0_applyZ]; ext i; fin_cases i <;> simp <;> ring
 
-/-- **Goldberg's 9-IX-0**: a third of 13-III (333-119), cut in the frame and placed in space by `hexF` -/
+/-- **Goldberg's 9-IX-0**: a third of 13-III-0 (333-119), cut in the frame and placed in space by `hexF` -/
 def goldberg9IX0 : Set Space := hexF '' (c13Z ∩ p9ixconeZ)
 
 /-- **9-IX-0 fills space** -/
