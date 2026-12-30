@@ -19,3 +19,4 @@ public import GoldbergRevisited.P5Trap12z
 public import GoldbergRevisited.P5XIX
 public import GoldbergRevisited.P5Join
 public import GoldbergRevisited.P5Entry
+public import GoldbergRevisited.P5Tri30f

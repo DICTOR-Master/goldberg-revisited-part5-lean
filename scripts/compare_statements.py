@@ -29,12 +29,24 @@ oblock = full[full.index('namespace Octahedra'):full.index('end Octahedra') + le
 eblock = full[full.index('namespace Enneahedra'):full.index('end Enneahedra') + len('end Enneahedra')]
 if re.search(r':= by|\bmatch\b|\bfun\s*\|', oblock + eblock):
     bad += 1; print('Statement.lean: an Octahedra or Enneahedra definition contains a proof or a match')
+# version 3: a second namespace Enneahedra block follows, word for word that of GoldbergRevisited/Statement5f.lean (9-XXX at
+# every pinwheel fraction; kept in its own module, which fills Lean's cache of auxiliary theorems from Statement.lean first so
+# that its definitions get the same auxiliary constants as in Challenge.lean; the comparator checks this)
+s5f = open(os.path.join(lib, 'Statement5f.lean')).read()
+fblock = s5f[s5f.index('namespace Enneahedra'):s5f.index('end Enneahedra') + len('end Enneahedra')]
+if re.search(r':= by|\bmatch\b|\bfun\s*\|', fblock):
+    bad += 1; print('Statement5f.lean: a definition contains a proof or a match')
 cblock = C[C.index('namespace GoldbergRevisited'):C.index('-- END DEFINITIONS') + len('-- END DEFINITIONS')]
-if cblock != full + '\n\n-- END DEFINITIONS':
-    bad += 1; print('DEFINITIONS BLOCK OF Challenge.lean IS NOT the stretch of Statement.lean before namespace Heptahedra, verbatim')
+if cblock != full + '\n\n' + fblock + '\n\n-- END DEFINITIONS':
+    bad += 1; print('DEFINITIONS BLOCK OF Challenge.lean IS NOT the stretch of Statement.lean before namespace Heptahedra and the block of Statement5f.lean, verbatim')
 d1 = defs(sblock)
 for f in sorted(os.listdir(lib)):
     if not f.endswith('.lean') or f in ('Statement.lean',):
+        continue
+    if f == 'Statement5f.lean':
+        for n in d1:
+            if re.search(r'^(?:noncomputable )?(?:def|abbrev) ' + re.escape(n) + r'\b', s5f, re.M):
+                bad += 1; print('DEFINITION ALSO IN', f + ':', n)
         continue
     src = open(os.path.join(lib, f)).read()
     if re.search(r'^namespace (GoldbergRevisited\.)?Octahedra\b', src, re.M):
@@ -44,5 +56,5 @@ for f in sorted(os.listdir(lib)):
     for n in d1:
         if re.search(r'^(?:noncomputable )?(?:def|abbrev) ' + re.escape(n) + r'\b', src, re.M):
             bad += 1; print('DEFINITION ALSO IN', f + ':', n)
-print('theorems', len(tc), 'Parts I-II definitions', len(d1), 'Part IV definitions', len(defs(oblock)), 'Part V definitions', len(defs(eblock)))
+print("theorems", len(tc), "Parts I-II definitions", len(d1), "Part IV definitions", len(defs(oblock)), "Part V definitions", len(defs(eblock)), "+", len(defs(fblock)))
 print('FINAL ok' if bad == 0 else 'FINAL FAIL (%d)' % bad)

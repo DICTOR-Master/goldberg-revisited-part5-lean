@@ -23,13 +23,13 @@ thirds are given in the triangular frame `hexMap : (u, v, z) ↦ (u + v/2, √3/
 Goldberg's printed rows, given as data (`p5Table`). 9-XVII, 9-XVIII and the union behind 9-XXX are pieces of the equilateral
 triangular prism; they are given as the member of height `√6/2` (circumradius 1), scaled by `√2` and placed with the axis of the
 prism along `(1,1,1)`, where all corners are rational; the theorems are for the image of that member under every stretch
-`Octahedra.stretch111 a`, `a > 0`, along the axis, that is for every height of the prism. 9-XXIII to
+`Octahedra.stretch111 a`, `a > 0`, along the axis, that is for every height of the prism. For 9-XXX also every pinwheel fraction `0 < f < 1/2` (`goldberg9XXXf_fillsSpace`; `union9XXXf f` is the union of four 7-XXIX of fraction `f` in the same frame; `goldberg9XXXf_quarter`: the member `1/4` is `goldberg9XXX`; `goldberg9XXXf_control`: the member `1/3` is not); that this half has Goldberg's nine faces, 17 edges and 1044-46 for `0 < f < 1/2` is not a Lean statement. 9-XXIII to
 9-XXVII are convex hulls of the exact corners of the Dirichlet region of one point of an orbit of a cubic space group, one
 member each, matched to E. Koch's regions (Dissertation, Marburg 1972) by Goldberg's rows. Where a definition below says "the
 Dirichlet region", it is this hull; that the hull is the region, the match with Koch's numbers, the numbers of faces and edges,
 and that the rebuilt 13-I and 13-I-0 are Goldberg's, are not Lean statements. 9-XIII to 9-XVI are the halves of Goldberg's 13-I and 13-I-0 (1979), rebuilt from
 interlocking layers, one member each, given in the coordinates `(x, y, z/h)` where the corners are rational; `further_fillsSpace` is for three nine-faced solids that are not in Goldberg's table. `goldberg10XXIII_fillsSpace` and `goldberg8XXXIX_fillsSpace` are for the solids rebuilt for 10-XXIII and 8-XXXIX of Goldberg's "On the space-filling decahedra" (Structural Topology 7 (1982) 39–44), two other halves of the union of four 7-XXVII behind 9-XXII, by other planes through its 2-fold axis; they are not in the Part V paper, and that they are his solids is not a Lean statement. The definitions block begins with the Parts I-II block and the namespace
-`Octahedra` taken from the Part IV entry (the terms word for word; some docstrings are worded differently; `axisMap` is from an earlier commit of that entry), because the statements use `Space`, `FillsSpace` and the parents from them.
+`Octahedra` taken from the Part IV entry (the terms word for word; some docstrings are worded differently; `axisMap` is from an earlier commit of that entry), because the statements use `Space`, `FillsSpace` and the parents from them. The second namespace `Enneahedra` block (`union9XXXf`, `goldberg9XXXf`) is that of `GoldbergRevisited/Statement5f.lean`, word for word.
 -/
 
 namespace GoldbergRevisited
@@ -888,6 +888,20 @@ def p5Table : List (ℕ × List ℕ × List ℕ × Bool) := [
 
 end Enneahedra
 
+namespace Enneahedra
+
+/-- the union of four 7-XXIX of pinwheel fraction `f` (Part III's sixth `pin3 f 0` of the equilateral triangular prism, its mirror
+image in a side, and the mirror images of both in the base plane), in the frame of `union9XXX` (prism axis along `(1,1,1)`); the
+member `f = 1/4` is `union9XXX` -/
+def union9XXXf (f : ℝ) : Set Space := convexHull ℝ {!₂[0, 0, 0], !₂[1, -1, 0], !₂[0, -1, 1], !₂[2 - 2 * f, f, 1 + f], !₂[-2, -2, -2], !₂[-1, -3, -2], !₂[-2, -3, -1], !₂[-2 - 2 * f, f - 4, f - 3], !₂[-f, 2 * f - 2, -1 - f], !₂[2 * f - 2, -f - 1, -f], !₂[-f, -2 - f, 2 * f - 1]}
+
+/-- **9-XXX of pinwheel fraction `f`: half of the twelve-faced union of four 7-XXIX** by the plane `-x - 4y + 2z = 6` through
+its 2-fold axis (the plane of `goldberg9XXX`, the same for every `f`) -/
+def goldberg9XXXf (f : ℝ) : Set Space :=
+  union9XXXf f ∩ {z | inner ℝ (!₂[-1, -4, 2] : Space) z ≤ 6}
+
+end Enneahedra
+
 -- END DEFINITIONS
 
 namespace Enneahedra
@@ -895,103 +909,57 @@ namespace Enneahedra
 open Set
 
 theorem goldberg9I1_fillsSpace : FillsSpace goldberg9I1 := by sorry
-
 theorem goldberg9I2_fillsSpace : FillsSpace goldberg9I2 := by sorry
-
 theorem goldberg9I3_fillsSpace : FillsSpace goldberg9I3 := by sorry
-
 theorem goldberg9II_fillsSpace (lam : ℝ) (hl : 0 < lam) : FillsSpace (goldberg9II lam) := by sorry
-
 theorem goldberg9II0_fillsSpace (lam : ℝ) (hl : 0 < lam) : FillsSpace (goldberg9II0 lam) := by sorry
-
 theorem goldberg9III_fillsSpace {w b c L dx : ℝ} (hw : 0 < w) (hb : 0 < b) (hc : 0 < c) (hL : 0 < L) : FillsSpace (goldberg9III w b c L dx) := by sorry
-
 theorem goldberg9IV_fillsSpace : FillsSpace goldberg9IV := by sorry
-
 theorem goldberg9V_fillsSpace : FillsSpace goldberg9V := by sorry
-
 theorem goldberg9VI_fillsSpace : FillsSpace goldberg9VI := by sorry
-
 theorem goldberg9VII_fillsSpace : FillsSpace goldberg9VII := by sorry
-
 theorem goldberg9VIII_fillsSpace : FillsSpace goldberg9VIII := by sorry
-
 theorem goldberg9IX_fillsSpace : FillsSpace goldberg9IX := by sorry
-
 theorem goldberg9IX0_fillsSpace : FillsSpace goldberg9IX0 := by sorry
-
 theorem goldberg9X_fillsSpace {a b u w L : ℝ} (ha : 0 < a) (hb : 0 < b) (hu : 0 < u) (hw : 0 < w) (hL : 0 ≤ L) : FillsSpace (goldberg9X a b u w L) := by sorry
-
 theorem goldberg9X1_fillsSpace {a b u w L : ℝ} (ha : 0 < a) (hb : 0 < b) (hu : 0 < u) (hw : 0 < w) (hL : 0 ≤ L) : FillsSpace (goldberg9X1 a b u w L) := by sorry
-
 theorem goldberg9XI0_fillsSpace : FillsSpace goldberg9XI0 := by sorry
-
 theorem goldberg9XI1_fillsSpace : FillsSpace goldberg9XI1 := by sorry
-
 theorem goldberg9XI2_fillsSpace : FillsSpace goldberg9XI2 := by sorry
-
 theorem goldberg9XII_fillsSpace {u L p q : ℝ} (hu : 0 < u) (hL : 0 ≤ L) (hp : p ≠ 0) (hq : q ≠ 0) : FillsSpace (goldberg9XII u L p q) := by sorry
-
 theorem goldberg13I_fillsSpace : FillsSpace goldberg13I := by sorry
-
 theorem goldberg13I0_fillsSpace : FillsSpace goldberg13I0 := by sorry
-
 theorem goldberg9XIII_fillsSpace : FillsSpace goldberg9XIII := by sorry
-
 theorem goldberg9XIV_fillsSpace : FillsSpace goldberg9XIV := by sorry
-
 theorem goldberg9XV_fillsSpace : FillsSpace goldberg9XV := by sorry
-
 theorem goldberg9XVI_fillsSpace : FillsSpace goldberg9XVI := by sorry
-
 theorem goldberg9XVII_fillsSpace {a : ℝ} (ha : 0 < a) : FillsSpace (Octahedra.stretch111 a '' goldberg9XVII) := by sorry
-
 theorem goldberg9XVIII_fillsSpace {a : ℝ} (ha : 0 < a) : FillsSpace (Octahedra.stretch111 a '' goldberg9XVIII) := by sorry
-
 theorem goldberg9XIX_fillsSpace : FillsSpace goldberg9XIX := by sorry
-
 theorem goldberg9XX_fillsSpace : FillsSpace goldberg9XX := by sorry
-
 theorem goldberg9XXI_fillsSpace : FillsSpace goldberg9XXI := by sorry
-
 theorem goldberg9XXI1_fillsSpace : FillsSpace goldberg9XXI1 := by sorry
-
 theorem goldberg9XXII_fillsSpace : FillsSpace goldberg9XXII := by sorry
-
 theorem goldberg9XXII1_fillsSpace : FillsSpace goldberg9XXII1 := by sorry
-
 theorem goldberg10XXIII_fillsSpace : FillsSpace goldberg10XXIII := by sorry
-
 theorem goldberg8XXXIX_fillsSpace : FillsSpace goldberg8XXXIX := by sorry
-
 theorem goldberg9XXX_fillsSpace {a : ℝ} (ha : 0 < a) : FillsSpace (Octahedra.stretch111 a '' goldberg9XXX) := by sorry
-
+theorem goldberg9XXXf_fillsSpace {f a : ℝ} (hf0 : 0 < f) (hf1 : f < 1 / 2) (ha : 0 < a) : FillsSpace (Octahedra.stretch111 a '' goldberg9XXXf f) := by sorry
+theorem goldberg9XXXf_quarter : goldberg9XXXf (1 / 4) = goldberg9XXX := by sorry
+theorem goldberg9XXXf_control : goldberg9XXXf (1 / 3) ≠ goldberg9XXX := by sorry
 theorem goldberg9XXIII_fillsSpace : FillsSpace goldberg9XXIII := by sorry
-
 theorem goldberg9XXIV_fillsSpace : FillsSpace goldberg9XXIV := by sorry
-
 theorem goldberg9XXV_fillsSpace : FillsSpace goldberg9XXV := by sorry
-
 theorem goldberg9XXVI_fillsSpace : FillsSpace goldberg9XXVI := by sorry
-
 theorem goldberg9XXVII_fillsSpace : FillsSpace goldberg9XXVII := by sorry
-
 theorem goldberg9XXVIII_fillsSpace : FillsSpace goldberg9XXVIII := by sorry
-
 theorem goldberg9XXIX_fillsSpace : FillsSpace goldberg9XXIX := by sorry
-
 theorem further_fillsSpace : FillsSpace ennea11124_2_10 ∧ FillsSpace ennea10053_119 ∧ FillsSpace ennea153_127 := by sorry
-
 theorem p5Table_length : p5Table.length = 41 := by sorry
-
 theorem p5Table_rows : ∀ r ∈ p5Table, r.2.1.sum = 9 ∧ p5wsum r.2.1 = 2 * r.1 ∧ r.2.2.1.sum + 7 = r.1 ∧ p5wsum r.2.2.1 = 2 * r.1 := by sorry
-
 theorem p5Table_bruckner : ∀ r ∈ p5Table, r.2.2.2 = true → r.2.2.1 = [14] := by sorry
-
 theorem p5Table_formulas : (p5Table.map fun r => (r.2.1, r.2.2.1)).dedup.length = 31 := by sorry
-
 theorem p5Table_formulas_ne_thirty : (p5Table.map fun r => (r.2.1, r.2.2.1)).dedup.length ≠ 30 := by sorry
-
 theorem p5_control_edges : p5wsum [0, 3, 6] ≠ 2 * 22 := by sorry
 
 end Enneahedra

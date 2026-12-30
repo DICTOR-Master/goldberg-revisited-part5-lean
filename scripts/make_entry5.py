@@ -52,13 +52,13 @@ thirds are given in the triangular frame `hexMap : (u, v, z) ↦ (u + v/2, √3/
 Goldberg's printed rows, given as data (`p5Table`). 9-XVII, 9-XVIII and the union behind 9-XXX are pieces of the equilateral
 triangular prism; they are given as the member of height `√6/2` (circumradius 1), scaled by `√2` and placed with the axis of the
 prism along `(1,1,1)`, where all corners are rational; the theorems are for the image of that member under every stretch
-`Octahedra.stretch111 a`, `a > 0`, along the axis, that is for every height of the prism. 9-XXIII to
+`Octahedra.stretch111 a`, `a > 0`, along the axis, that is for every height of the prism. For 9-XXX also every pinwheel fraction `0 < f < 1/2` (`goldberg9XXXf_fillsSpace`; `union9XXXf f` is the union of four 7-XXIX of fraction `f` in the same frame; `goldberg9XXXf_quarter`: the member `1/4` is `goldberg9XXX`; `goldberg9XXXf_control`: the member `1/3` is not); that this half has Goldberg's nine faces, 17 edges and 1044-46 for `0 < f < 1/2` is not a Lean statement. 9-XXIII to
 9-XXVII are convex hulls of the exact corners of the Dirichlet region of one point of an orbit of a cubic space group, one
 member each, matched to E. Koch's regions (Dissertation, Marburg 1972) by Goldberg's rows. Where a definition below says "the
 Dirichlet region", it is this hull; that the hull is the region, the match with Koch's numbers, the numbers of faces and edges,
 and that the rebuilt 13-I and 13-I-0 are Goldberg's, are not Lean statements. 9-XIII to 9-XVI are the halves of Goldberg's 13-I and 13-I-0 (1979), rebuilt from
 interlocking layers, one member each, given in the coordinates `(x, y, z/h)` where the corners are rational; `further_fillsSpace` is for three nine-faced solids that are not in Goldberg's table. `goldberg10XXIII_fillsSpace` and `goldberg8XXXIX_fillsSpace` are for the solids rebuilt for 10-XXIII and 8-XXXIX of Goldberg's "On the space-filling decahedra" (Structural Topology 7 (1982) 39–44), two other halves of the union of four 7-XXVII behind 9-XXII, by other planes through its 2-fold axis; they are not in the Part V paper, and that they are his solids is not a Lean statement. The definitions block begins with the Parts I-II block and the namespace
-`Octahedra` taken from the Part IV entry (the terms word for word; some docstrings are worded differently; `axisMap` is from an earlier commit of that entry), because the statements use `Space`, `FillsSpace` and the parents from them.
+`Octahedra` taken from the Part IV entry (the terms word for word; some docstrings are worded differently; `axisMap` is from an earlier commit of that entry), because the statements use `Space`, `FillsSpace` and the parents from them. The second namespace `Enneahedra` block (`union9XXXf`, `goldberg9XXXf`) is that of `GoldbergRevisited/Statement5f.lean`, word for word.
 -/
 
 '''
@@ -323,6 +323,10 @@ THMS = [
  ('goldberg10XXIII_fillsSpace', '', 'FillsSpace goldberg10XXIII', 'exact _root_.GoldbergRevisited.goldberg10XXIII_fillsSpace'),
  ('goldberg8XXXIX_fillsSpace', '', 'FillsSpace goldberg8XXXIX', 'exact _root_.GoldbergRevisited.goldberg8XXXIX_fillsSpace'),
  ('goldberg9XXX_fillsSpace', ' {a : ℝ} (ha : 0 < a)', "FillsSpace (Octahedra.stretch111 a '' goldberg9XXX)", 'exact _root_.GoldbergRevisited.goldberg9XXX_stretch_fillsSpace ha'),
+ ('goldberg9XXXf_fillsSpace', ' {f a : ℝ} (hf0 : 0 < f) (hf1 : f < 1 / 2) (ha : 0 < a)', "FillsSpace (Octahedra.stretch111 a '' goldberg9XXXf f)",
+  'exact _root_.GoldbergRevisited.goldberg9XXXf_stretch_fillsSpace hf0 hf1.le ha'),
+ ('goldberg9XXXf_quarter', '', 'goldberg9XXXf (1 / 4) = goldberg9XXX', 'exact _root_.GoldbergRevisited.goldberg9XXXf_quarter'),
+ ('goldberg9XXXf_control', '', 'goldberg9XXXf (1 / 3) ≠ goldberg9XXX', 'exact _root_.GoldbergRevisited.goldberg9XXXf_control'),
  ('goldberg9XXIII_fillsSpace', '', 'FillsSpace goldberg9XXIII', 'exact _root_.GoldbergRevisited.goldberg9XXIII_fillsSpace'),
  ('goldberg9XXIV_fillsSpace', '', 'FillsSpace goldberg9XXIV', 'exact _root_.GoldbergRevisited.goldberg9XXIV_fillsSpace'),
  ('goldberg9XXV_fillsSpace', '', 'FillsSpace goldberg9XXV', 'exact _root_.GoldbergRevisited.goldberg9XXV_fillsSpace'),
@@ -343,7 +347,13 @@ DOC = {'goldberg9XII_fillsSpace': 'every rhombic member', 'p5Table_formulas': "3
        'p5_control_edges': 'control: the row of 9-IV with one edge more fails the edge count'}
 def thm(n, b, c, pf): return f'theorem {n}{b} : {c} := by\n  {pf}\n'
 def thm_sorry(n, b, c): return f'theorem {n}{b} : {c} := by sorry\n'   # Challenge.lean: `by sorry` on one line, as committed
-ch = HDR + defs4 + '\n\n' + ENN + '\n-- END DEFINITIONS\n\nnamespace Enneahedra\n\nopen Set\n\n' + '\n'.join(thm_sorry(n, b, c) for n, b, c, _ in THMS) + '\nend Enneahedra\n\nend GoldbergRevisited\n'
+# version 3 (31 Dec 2026): a second namespace Enneahedra block, copied word for word from GoldbergRevisited/Statement5f.lean (the
+# definitions for 9-XXX at every pinwheel fraction; kept out of Statement.lean so that the library builds as in version 2); and the
+# sorry lines without blank lines between them, so that Challenge.lean stays within 1,000 lines (no term changed)
+_s5f = src('Statement5f.lean')
+ENN2 = _s5f[_s5f.index('namespace Enneahedra'):_s5f.index('end Enneahedra') + len('end Enneahedra')] + '\n'
+assert re.search(r':= by|\bmatch\b|\bfun\s*\|', ENN2) is None, 'a Statement5f definition contains a proof or a match'
+ch = HDR + defs4 + '\n\n' + ENN + '\n' + ENN2 + '\n-- END DEFINITIONS\n\nnamespace Enneahedra\n\nopen Set\n\n' + ''.join(thm_sorry(n, b, c) for n, b, c, _ in THMS) + '\nend Enneahedra\n\nend GoldbergRevisited\n'
 open('Challenge.lean', 'w').write(ch)
 st5 = '''module
 
@@ -370,6 +380,7 @@ public import Mathlib
 public import GoldbergRevisited.Statement5
 public import GoldbergRevisited.P4Entry
 public import GoldbergRevisited.P5Entry
+public import GoldbergRevisited.P5Tri30f
 
 @[expose] public section
 
@@ -407,7 +418,7 @@ assert re.search(r':= by|\bmatch\b|\bfun\s*\|', oblock + eblock) is None, 'a def
 newstmt = head + '\n\n' + oblock + '\n\n' + eblock + '\n\n' + tail
 i0 = newstmt.index('namespace GoldbergRevisited')
 cb = ch[ch.index('namespace GoldbergRevisited'):ch.index('-- END DEFINITIONS')].rstrip()
-assert newstmt[i0:newstmt.index('namespace Heptahedra')].rstrip() == cb, 'Statement.lean stretch is not the Challenge block'
+assert newstmt[i0:newstmt.index('namespace Heptahedra')].rstrip() + '\n\n' + ENN2.rstrip() == cb, 'Statement.lean stretch and the Statement5f block are not the Challenge block'
 open(os.path.join(LIB, 'Statement.lean'), 'w').write(newstmt)
 for nm, part in (('Statement4.lean', 'IV (namespace Octahedra)'), ('Statement5.lean', 'V (namespace Enneahedra)')):
     open(os.path.join(LIB, nm), 'w').write(f'''module

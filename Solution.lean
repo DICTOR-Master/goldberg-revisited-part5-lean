@@ -4,6 +4,7 @@ public import Mathlib
 public import GoldbergRevisited.Statement5
 public import GoldbergRevisited.P4Entry
 public import GoldbergRevisited.P5Entry
+public import GoldbergRevisited.P5Tri30f
 
 @[expose] public section
 
@@ -140,6 +141,15 @@ theorem goldberg8XXXIX_fillsSpace : FillsSpace goldberg8XXXIX := by
 
 theorem goldberg9XXX_fillsSpace {a : ℝ} (ha : 0 < a) : FillsSpace (Octahedra.stretch111 a '' goldberg9XXX) := by
   exact _root_.GoldbergRevisited.goldberg9XXX_stretch_fillsSpace ha
+
+theorem goldberg9XXXf_fillsSpace {f a : ℝ} (hf0 : 0 < f) (hf1 : f < 1 / 2) (ha : 0 < a) : FillsSpace (Octahedra.stretch111 a '' goldberg9XXXf f) := by
+  exact _root_.GoldbergRevisited.goldberg9XXXf_stretch_fillsSpace hf0 hf1.le ha
+
+theorem goldberg9XXXf_quarter : goldberg9XXXf (1 / 4) = goldberg9XXX := by
+  exact _root_.GoldbergRevisited.goldberg9XXXf_quarter
+
+theorem goldberg9XXXf_control : goldberg9XXXf (1 / 3) ≠ goldberg9XXX := by
+  exact _root_.GoldbergRevisited.goldberg9XXXf_control
 
 theorem goldberg9XXIII_fillsSpace : FillsSpace goldberg9XXIII := by
   exact _root_.GoldbergRevisited.goldberg9XXIII_fillsSpace
