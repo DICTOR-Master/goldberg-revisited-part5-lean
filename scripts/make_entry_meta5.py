@@ -75,12 +75,12 @@ NOT = ("the other members of 13-I and 13-I-0 and so of 9-XIII to 9-XVI (the cell
        "other members of the one-member families; 9-XVII, 9-XVIII and 9-XXX for pinwheel fractions other than 1/4, and 9-XVII and 9-XVIII with parts of different heights (these are not linear images of the stated member; the certificate used here takes rational numbers, one member at a time); "
        "the other points of the positions of 9-XXIV, 9-XXV, 9-XXVI and 9-XXVII and the other cutting planes of 9-XXVIII and 9-XXIX (the region changes its shape with the point, so the members are not linear images of one another; the paper gives the ranges from exact spot checks on grids); "
        "that the regions stated for 9-XXIII to 9-XXVII are the polyhedra of Koch's numbers 9/10-1, 9/8-1, 9/8-2, 9/10-2 and 9/12-2 (Koch's coordinates are not available to us: the identification rests on Goldberg's formulas, numbers of edges and stated symmetry, and on the formulas of the two halves); "
-       "that each stated hull of 9-XXIII to 9-XXVII, 13-I and 13-I-0 is the Dirichlet region of its point (exact Python check, not Lean; the Lean theorems are about the hulls and use the motions of the group only); that each stated solid has nine faces (thirteen for 13-I and 13-I-0), "
+       "that each stated hull of 9-XXIII to 9-XXVII, 13-I and 13-I-0 is the Dirichlet region of its point (exact Python check, not Lean; the Lean theorems are about the hulls and use the motions of the group only); that each stated solid has nine faces (thirteen for 13-I and 13-I-0, ten for 10-XXIII, eight for 8-XXXIX), "
        "and its edge count and face-vertex formula (exact Python checks, not Lean); that the hulls given for 9-XVII, 9-XVIII, "
        "9-XXI, 9-XXI-1 and behind 9-XXII, 9-XXII-1 and 9-XXX are the unions of the pieces of Parts III and IV named in their "
        "descriptions, and that the hulls cell13z and trap12V0 are 13-III-0 and 12-V-0 (exact Python checks, not Lean); that the table data p5Table is a faithful transcription of the printed rows (read from the page images); Brueckner's "
        "numbers themselves; whether Goldberg's list is complete (open); the identification of each rebuilt solid with Goldberg's "
-       "drawing (Table 1 and Section 4 of the paper give the reading).")
+       "drawing (Table 1 and Section 4 of the paper give the reading); that the stated halves are Goldberg's 10-XXIII and 8-XXXIX (they are not in the Part V paper: the identification rests on his description, halves of the eleven-faced cluster 74-74 of four 7-XXVII, two of each hand, by planes through its axis, and on his formulas 10144-48 with 20 edges and 143-36; his drawing of 10-XXIII shows the cluster in other proportions and is not matched by the members we tried, the stated one among them; no drawing of 8-XXXIX was found).")
 def wrap_md(t):
     out, line = [], ''
     for w in t.split():
@@ -135,7 +135,7 @@ project:
       "of different formulas (31, not 30 as the text says). " + SHARED + " This formalises the space-filling part of Theorem 1 of "
       "DICTO's Part V paper (paper #140, DOI 10.5281/zenodo.25718870) for the rebuilt solid of each of the forty-one symbols "
       "(thirty-nine theorems: 9-X-2 and 9-XII-0 are the members L = 0 of the statements for 9-X and 9-XII), the parents 13-I and "
-      "13-I-0, its Section 5 table facts, and three further space-fillers of its Section 7 that are not in Goldberg's table; and Goldberg's 10-XXIII and 8-XXXIX, two other halves of the union of four 7-XXVII behind 9-XXII, by other planes through its 2-fold axis. The "
+      "13-I-0, its Section 5 table facts, and three further space-fillers of its Section 7 that are not in Goldberg's table; and, beyond that paper, the solids rebuilt for 10-XXIII and 8-XXXIX of Goldberg's decahedra paper (Structural Topology 7 (1982) 39-44), two other halves of the union of four 7-XXVII behind 9-XXII, by other planes through its 2-fold axis. The "
       "other part of Theorem 1, that each rebuilt solid is a convex enneahedron with Goldberg's printed number of edges and "
       "face-vertex formula, and the identification of each rebuilt solid with Goldberg's symbol, are exact computations and "
       "readings of the paper and are not formalised.", '    ')}
@@ -158,7 +158,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.25718870 (all versions: https://doi.org/10.5281/zenodo.25677903)"
     relationship: "formalizes"
     note: >-
-{wrap("The space-filling part of Theorem 1 for the rebuilt solid of each of the forty-one symbols (thirty-nine theorems, with the parents 13-I and 13-I-0), the table facts of Section 5, and three of the further space-fillers of Section 7, as stated in the theorems below; also 10-XXIII and 8-XXXIX, two other halves of the union behind 9-XXII. " + LIBX + " Not formalised: " + NOT, I6)}
+{wrap("The space-filling part of Theorem 1 for the rebuilt solid of each of the forty-one symbols (thirty-nine theorems, with the parents 13-I and 13-I-0), the table facts of Section 5, and three of the further space-fillers of Section 7, as stated in the theorems below; also, not in the paper, 10-XXIII and 8-XXXIX, two other halves of the union behind 9-XXII. " + LIBX + " Not formalised: " + NOT, I6)}
     license: "CC-BY-SA-4.0"
     author_endorsement: "participated"
   - title: "On the space-filling enneahedra"
@@ -200,6 +200,14 @@ sources:
     relationship: "background"
     note: "The two top views (Figs. 6 and 7) from which 13-I and 13-I-0 are rebuilt; that the rebuilt cells are his is not formalised."
     author_endorsement: "n/a"
+  - title: "On the space-filling decahedra"
+    authors:
+      - "M. Goldberg"
+    type: "paper"
+    location: "Structural Topology 7 (1982) 39-44"
+    relationship: "background"
+    note: "The source of the symbols 10-XXIII (p. 44) and 8-XXXIX (p. 41): halves of the eleven-faced cluster of four 7-XXVII by planes through its axis. That the stated halves are his is not formalised; his drawing of 10-XXIII is not matched."
+    author_endorsement: "n/a"
 
 related_formalizations:
   - id: "PALOMAR-2026-12-06-000062"
@@ -227,7 +235,7 @@ automation:
       tool_setup: >-
 {wrap("A Claude Code agent wrote the Lean statements and proofs in a terminal session, compiling with Lake against Mathlib v4.35.0-rc2 on a Linux workstation; tiling certificates generated by Python scripts from the exact study data and checked in Lean; plain Mathlib tactics otherwise.", " " * 8)}
       cost:
-        wall_time: "23 to 26 December 2026"
+        wall_time: "23 to 30 December 2026"
         spend_usd: "subscription-based"
         hardware: "local Linux workstation"
       prompting_notes: >-
@@ -245,7 +253,8 @@ review:
   reviewers:
     - "none"
   notes: >-
-    The statement file was compared with the Part V paper (Table 1). The
+    The statement file was compared with the Part V paper (Table 1), and the
+    two halves 10-XXIII and 8-XXXIX with Goldberg's text and rows. The
     paper has not had human peer review.
 
 alignment:
@@ -267,7 +276,7 @@ isometric copies cover space, have pairwise disjoint interiors and are locally f
 - Theorem 1 (the space-filling part), the other thirty symbols: the rebuilt solid fills space, one stated member each (with the line above: a rebuilt solid for each of the forty-one symbols, thirty-nine theorems) :: construction :: {', '.join(s for s in FILL if s not in PARAM)} :: the stated member is the rebuilt solid itself (Section 4 of the paper); that it is Goldberg's solid, with nine faces and his edges and formula, is not a Lean statement
 - Section 4.11, the parents 13-I and 13-I-0, as rebuilt from Goldberg's top views, fill space :: construction :: {', '.join(PAR13)} :: the stated members themselves
 - Section 7, three further space-fillers that are not in Goldberg's table (the three rows of Table 2 marked compared) :: construction :: further_fillsSpace :: the three stated solids themselves
-- Goldberg's 10-XXIII and 8-XXXIX: two other halves of the union of four 7-XXVII behind 9-XXII, by the planes x - 2z = 3 and x - z = 2 through its 2-fold axis, fill space (the half-turn (2 - x, y, -2 - z) about the axis exchanges the two halves, as for 9-XXII) :: construction :: {', '.join(HALVES)} :: the stated members themselves; their faces, edges and formulas (10144-48 with 20 edges, 143-36 with 15 edges) are exact computations, not Lean statements
+- Goldberg's 10-XXIII and 8-XXXIX: two other halves of the union of four 7-XXVII behind 9-XXII, by the planes x - 2z = 3 and x - z = 2 through its 2-fold axis, fill space (the half-turn (2 - x, y, -2 - z) about the axis exchanges the two halves, as for 9-XXII) :: construction :: {', '.join(HALVES)} :: the stated members themselves; their faces, edges and formulas (10144-48 with 20 edges, 143-36 with 15 edges) are exact computations, and that they are Goldberg's solids is a reading of his text; neither is a Lean statement
 - Section 5, the arithmetic of the forty-one printed rows as transcribed and the count of formulas :: structure :: {', '.join(FACT)} :: decided by the kernel over the whole transcribed table; the control fails as it must
 
 {LIBX}
@@ -334,7 +343,7 @@ Submission, when the author decides: <https://submit.palomar-registry.org/>.
 
 ## Credits
 
-Goldberg (1976, 1979, 1981, 1982) for the pieces and constructions. The polyhedra 9-XXIII to 9-XXVII are E. Koch's
+Goldberg (1976, 1979, 1981, 1982) for the pieces and constructions. 10-XXIII and 8-XXXIX are from his *On the space-filling decahedra* (Structural Topology 7 (1982) 39–44). The polyhedra 9-XXIII to 9-XXVII are E. Koch's
 (*Wirkungsbereichspolyeder und Wirkungsbereichsteilungen zu kubischen Gitterkomplexen*, Dissertation, Marburg 1972; E. Koch and
 W. Fischer, Z. Kristallogr. 135 (1972) 73); here each is rebuilt as the convex hull of the exact corners of a Dirichlet region, and their identification with Koch's
 numbers rests on Goldberg's formulas, numbers of edges and symmetry. Federico, Brückner and Grace as cited in the paper. Mathlib and the Lean FRO toolchain.
